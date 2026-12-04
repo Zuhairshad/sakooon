@@ -22,7 +22,12 @@
               {%- render 'image', image: s.image, sizes: '100vw', class: 'image-banner__img' -%}
             </picture>
           {%- else -%}
-            {%- render 'image', image: s.image, sizes: '100vw', class: 'image-banner__img' -%}
+            {%- if s.region_height < 100 -%}
+              {%- assign banner_aspect = s.desktop_ratio | times: 100 | round | append: '/100' -%}
+              {%- render 'image', image: s.image, sizes: '100vw', aspect: banner_aspect, crop: 'center', region_height: s.region_height, class: 'image-banner__img' -%}
+            {%- else -%}
+              {%- render 'image', image: s.image, sizes: '100vw', class: 'image-banner__img' -%}
+            {%- endif -%}
           {%- endif -%}
         {%- else -%}
           {%- render 'placeholder', name: 'lifestyle-2', class: 'image-banner__placeholder' -%}
@@ -70,6 +75,7 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "range", "id": "region_height", "label": "Use top part of image (%)", "min": 20, "max": 100, "step": 1, "unit": "%", "default": 100, "info": "For collage packshots: the share of the image height that holds the main photograph." },
     { "type": "select", "id": "desktop_ratio", "label": "Desktop shape", "default": "1.84", "options": [ { "value": "2.33", "label": "Wide 21:9" }, { "value": "1.84", "label": "Banner 1.85:1" }, { "value": "1.78", "label": "16:9" }, { "value": "1.33", "label": "4:3" }, { "value": "0.75", "label": "Tall 3:4" } ] },
     { "type": "select", "id": "mobile_ratio", "label": "Mobile shape", "default": "1.78", "options": [ { "value": "1.78", "label": "16:9" }, { "value": "1", "label": "Square" }, { "value": "0.8", "label": "Portrait 4:5" }, { "value": "0.56", "label": "Tall 9:16" } ] },
     { "type": "checkbox", "id": "inset", "label": "Inset from the page edges", "default": true },

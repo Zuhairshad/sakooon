@@ -104,7 +104,7 @@ store-format change needs no theme change. No currency symbol is ever hardcoded.
 ## 2026-11-26 D20: Announcement bar rotates automatically with no controls
 User decision (direct to shad-2d): no arrows, no pause button. Rotation holds on hover/focus and is off under prefers-reduced-motion; the "Rotate messages" setting can disable it. Known trade-off: WCAG 2.2.2 pause mechanism is partial without a button.
 
-## 2026-11-26 D21: No brand statement directly after the homepage hero
+## 2026-11-26 D21: No brand statement directly after the homepage hero (superseded by D23)
 User decision: the Sukoon statement block is removed from the homepage (product first after the hero). The "statement" layout stays in rich-text for the About page. Brand story on the homepage lives only in the Why Sakooon photo + text block.
 
 ## 2026-11-26 D22: Serif display headings (supersedes D16 for headings)
@@ -115,3 +115,9 @@ prices, buttons and form text stay Inter. Section-level font pickers (campaign t
 
 ## 2026-11-26 D22a: Every heading in the serif
 User instruction (to shad-2d): use the heading font for all headings across the site, including small ones (footer column titles, product card titles, drawer titles, accordion questions, article card titles). Small serif headings get a minimum size of 16px (product cards) to 17-18px elsewhere with line-height 1.25-1.3. Body copy, prices, menus, buttons and labels stay Inter.
+
+## 2026-12-04 D23: Homepage back on the Parachute section order (supersedes D21)
+User decision: the homepage follows Parachute's sequence again, minus the lifestyle feature: hero, promo band, featured rail,
+campaign tiles, tabbed highlights, campaign banner, second rail (all products, since the catalogue has no "new" set),
+shop by category, fabric discovery, brand values (kept), service strip. The promo band after the hero returns, so D21 no
+longer applies. The campaign banner crops the main shot of a collage packshot (image-banner `region_height`).
