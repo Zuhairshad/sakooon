@@ -3,13 +3,15 @@
     "hero": {
       "type": "editorial-hero",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "heading": "",
-        "content_width": "text",
-        "text": "<p>How to look after a duvet filling and its duvet cover. A duvet lasts longest when the cover does most of the work: wash the cover often and the filling rarely.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
-        "padding_top": 80,
-        "padding_bottom": 32,
-        "heading_size": "h3"
+        "text": "<p>How to look after a duvet filling and its duvet cover. A duvet lasts longest when the cover does most of the work: wash the cover often and the filling rarely.</p>",
+        "padding_top": 20,
+        "padding_bottom": 48,
+        "heading_size": "h1",
+        "layout": "page",
+        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "color_scheme": "white"
       }
     },
     "nav": {
@@ -17,7 +19,7 @@
       "settings": {
         "sticky": true,
         "style": "links",
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 32
       }
@@ -77,7 +79,7 @@
         "heading": "Step by step",
         "heading_size": "h4",
         "layout": "split",
-        "content_width": "text",
+        "content_width": "page",
         "list_style": "dash",
         "item_heading_size": "text-body",
         "padding_top": 16,
@@ -125,7 +127,7 @@
       "settings": {
         "heading": "Questions",
         "heading_size": "h4",
-        "content_width": "text",
+        "content_width": "page",
         "structured_data": true,
         "padding_top": 0,
         "padding_bottom": 64
@@ -140,7 +142,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-ivory.png",
             "heading": "Bed sheets",
-            "text": "",
+            "text": "<p>How to wash, dry, iron and store cotton, cotton satin and quilted cotton sheets and pillow covers so they stay soft and keep their colour. General guidance, plus the care given for our Quilted Bed Sheet Set.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-bedsheets"
           }
@@ -151,7 +153,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "heading": "Pillows",
-            "text": "",
+            "text": "<p>Keeping filled pillows fresh: covers, airing and spot-cleaning, when a pillow can be washed, drying it completely, and the simple fold test that shows when a pillow needs replacing.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-pillows"
           }

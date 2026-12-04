@@ -3,13 +3,15 @@
     "hero": {
       "type": "editorial-hero",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "heading": "",
-        "content_width": "text",
-        "text": "<p>How to wash, dry, iron and store cotton bed sheets and pillow covers. Cotton and cotton satin sheets get softer with use when they are washed gently and dried with a little patience.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
-        "padding_top": 80,
-        "padding_bottom": 32,
-        "heading_size": "h3"
+        "text": "<p>How to wash, dry, iron and store cotton bed sheets and pillow covers. Cotton and cotton satin sheets get softer with use when they are washed gently and dried with a little patience.</p>",
+        "padding_top": 20,
+        "padding_bottom": 48,
+        "heading_size": "h1",
+        "layout": "page",
+        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "color_scheme": "white"
       }
     },
     "nav": {
@@ -17,7 +19,7 @@
       "settings": {
         "sticky": true,
         "style": "links",
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 32
       }
@@ -68,7 +70,7 @@
         "heading": "Step by step",
         "heading_size": "h4",
         "layout": "split",
-        "content_width": "text",
+        "content_width": "page",
         "list_style": "dash",
         "item_heading_size": "text-body",
         "padding_top": 16,
@@ -95,7 +97,7 @@
         "heading_size": "h4",
         "text": "<p>These are the care instructions given for our Quilted Bed Sheet Set. Other products may differ, so check each label.</p>",
         "layout": "stacked",
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 64
       }
@@ -157,7 +159,7 @@
       "settings": {
         "heading": "Questions",
         "heading_size": "h4",
-        "content_width": "text",
+        "content_width": "page",
         "structured_data": true,
         "padding_top": 0,
         "padding_bottom": 64
@@ -172,7 +174,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
             "heading": "Duvets and duvet covers",
-            "text": "",
+            "text": "<p>Caring for a duvet filling and its cover: why the cover does most of the work, how to keep the filling lofty, when a filling can be washed, and how to dry and store it through the warm months.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-comforters"
           }
@@ -183,7 +185,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "heading": "Pillows",
-            "text": "",
+            "text": "<p>Keeping filled pillows fresh: covers, airing and spot-cleaning, when a pillow can be washed, drying it completely, and the simple fold test that shows when a pillow needs replacing.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-pillows"
           }

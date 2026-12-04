@@ -3,13 +3,15 @@
     "hero": {
       "type": "editorial-hero",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "heading": "",
-        "content_width": "page",
         "text": "<p>Cotton satin, quilted cotton and microfibre: how each of our bedding fabrics is made, how it feels and how to look after it, so you can choose the right bed sheets, duvet and pillows for the way you sleep.</p>",
-        "padding_top": 80,
-        "padding_bottom": 64,
-        "heading_size": "h3"
+        "padding_top": 20,
+        "padding_bottom": 48,
+        "heading_size": "h1",
+        "layout": "page",
+        "note": "",
+        "color_scheme": "white"
       }
     },
     "guide": {
@@ -63,7 +65,7 @@
         "l"
       ],
       "settings": {
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 80
       }
@@ -117,7 +119,7 @@
       "settings": {
         "heading": "Fabric questions",
         "heading_size": "h4",
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 80,
         "structured_data": true

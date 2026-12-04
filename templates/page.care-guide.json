@@ -3,13 +3,15 @@
     "hero": {
       "type": "editorial-hero",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "heading": "",
-        "content_width": "page",
-        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
-        "padding_top": 80,
-        "padding_bottom": 64,
-        "heading_size": "h3"
+        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p>",
+        "padding_top": 20,
+        "padding_bottom": 48,
+        "heading_size": "h1",
+        "layout": "page",
+        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "color_scheme": "white"
       }
     },
     "types": {
@@ -21,7 +23,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-ivory.png",
             "heading": "Bed sheets",
-            "text": "<p>Cotton, cotton satin and quilted cotton sheets and pillow covers.</p>",
+            "text": "<p>How to wash, dry, iron and store cotton, cotton satin and quilted cotton sheets and pillow covers so they stay soft and keep their colour. General guidance, plus the care given for our Quilted Bed Sheet Set.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-bedsheets"
           }
@@ -32,7 +34,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
             "heading": "Duvets and duvet covers",
-            "text": "<p>Duvet fillings and the covers that protect them.</p>",
+            "text": "<p>Caring for a duvet filling and its cover: why the cover does most of the work, how to keep the filling lofty, when a filling can be washed, and how to dry and store it through the warm months.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-comforters"
           }
@@ -43,7 +45,7 @@
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "heading": "Pillows",
-            "text": "<p>Filled pillows with a cotton cover and a polyester fill.</p>",
+            "text": "<p>Keeping filled pillows fresh: covers, airing and spot-cleaning, when a pillow can be washed, drying it completely, and the simple fold test that shows when a pillow needs replacing.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-pillows"
           }
@@ -100,7 +102,7 @@
         "heading_size": "h4",
         "text": "<p>The common laundry symbols you may find on a care label, and what each one means.</p>",
         "layout": "stacked",
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 80
       }
@@ -129,7 +131,7 @@
         "l"
       ],
       "settings": {
-        "content_width": "text",
+        "content_width": "page",
         "padding_top": 0,
         "padding_bottom": 80
       }

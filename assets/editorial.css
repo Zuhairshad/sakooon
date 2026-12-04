@@ -454,7 +454,7 @@ blog-load-more { display: block; }
    rest of the page into a 12-column grid inside the page width: sticky sidebar in columns 1-3, content in 5-12. */
 .ed-page { display: grid; justify-items: start; gap: var(--space-4); }
 /* Same top offset as collection-banner at every width (no mobile padding scale). */
-.section.ed-section.editorial-hero--page { padding-top: var(--section-pt, 20px); }
+.section.ed-section.editorial-hero--page, .section.ed-section.ed-section--page { padding-top: var(--section-pt, 20px); }
 .ed-page .breadcrumbs { margin-bottom: var(--space-2); }
 .ed-page__title { margin: 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.05; font-weight: var(--font-heading-weight); letter-spacing: var(--tracking-tight); text-wrap: balance; }
 .ed-page__sub { max-width: 60ch; font-size: var(--text-md); line-height: 1.4; color: var(--color-foreground-muted); }
@@ -544,3 +544,54 @@ guide-anchor-nav.guide-sidebar[data-empty] .guide-anchor-nav__nav { display: non
 .size-guide__measure .size-guide__note { margin-top: var(--space-6); }
 .size-guide__body > * { min-width: 0; }
 @media (max-width: 599.98px) { .size-diagram text { font-size: 15px; } .size-diagram .sd-callout text { font-size: 13px; } }
+
+/* Pages with the page header (editorial-hero layout "page"): wide editorial containers share its left edge at the
+   theme page width instead of the centred 1168px column; prose keeps a readable measure. */
+main:has(.ed-page) .page-width.ed-wide:not(.page-width--text, .page-width--narrow, .page-width--full) { max-width: var(--page-width); }
+main:has(.ed-page) .size-guide__intro, main:has(.ed-page) .size-guide .section-heading__body { max-width: 72ch; }
+
+/* Fabric page: the overview reads as body copy before the facts; care rows end with an arrow link. */
+.main-fabric__overview { max-width: 56ch; font-size: 16px; line-height: 1.6; }
+.main-fabric__care-link, .fabric-detail .link--arrow, .fabric-panel .link--arrow { font-size: var(--text-sm); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.fabric-detail__care-text { max-width: 64ch; }
+main:has(.ed-page) .ed-section .rte > :is(p, ul, ol), main:has(.ed-page) .ed-section .section-heading__body { max-width: 72ch; }
+
+/* Journal and article in the page-header layout: cards and article body share the title's left edge. */
+.main-blog__page-header { margin-bottom: var(--space-10); }
+.main-article--page .main-article__media { margin-top: var(--space-10); }
+.main-article--page .main-article__content, .main-article--page .main-article__tags, .main-article--page .main-article__footer, .main-article--page .main-article__comments { margin-inline: 0; max-width: 72ch; }
+.main-article--page .main-article__tags { justify-content: flex-start; }
+.main-article--page .main-article__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---------- fabric-guide bands (Phase 2 panels): unboxed, alternating paper / white, copy beside one close-up ---------- */
+.fabric-guide__bands { display: grid; }
+.fabric-band { position: relative; padding-block: var(--space-12); box-shadow: 0 0 0 100vmax var(--color-background); clip-path: inset(0 -100vmax); }
+.fabric-band__grid { display: grid; gap: var(--space-6); grid-template-areas: "head" "media" "body"; }
+.fabric-band__head { grid-area: head; display: grid; justify-items: start; gap: var(--space-3); }
+.fabric-band__head .eyebrow { margin: 0; }
+.fabric-band__name { margin: 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.05; color: var(--color-foreground); text-wrap: balance; }
+.fabric-band__media { grid-area: media; }
+.fabric-band__body { grid-area: body; display: grid; justify-items: start; gap: var(--space-6); }
+.fabric-band__body > * { width: 100%; }
+.fabric-band__overview { max-width: 56ch; font-size: 16px; line-height: 1.6; }
+.fabric-band__facts { display: grid; margin: 0; border-top: var(--border-width) solid var(--color-border); }
+.fabric-band__facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); padding-block: var(--space-3); border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+.fabric-band__facts dt { color: var(--color-foreground-muted); }
+.fabric-band__facts dd { margin: 0; }
+.fabric-band .fabric-panel__accordions { border-top: 0; }
+.fabric-band__more { width: auto !important; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.fabric-band__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gap); margin-top: var(--space-10); }
+.fabric-band__shop-all { margin-top: var(--space-8); }
+@media (min-width: 1024px) {
+  .fabric-band { padding-block: var(--space-20); }
+  .fabric-band__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "head media" "body media"; grid-template-rows: auto 1fr; column-gap: var(--space-16); row-gap: var(--space-6); align-items: start; }
+  .fabric-band--flip .fabric-band__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "media head" "media body"; }
+  .fabric-band__media { max-width: 640px; width: 100%; justify-self: end; }
+  .fabric-band--flip .fabric-band__media { justify-self: start; }
+  .fabric-band__products { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-16); }
+}
+
+/* Fabric compare: first column stays visible while the table scrolls sideways on small screens. */
+@media (max-width: 1023.98px) {
+  .fabric-compare__table :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--color-background); box-shadow: 1px 0 0 var(--color-border); padding-inline-end: var(--space-3); }
+}
