@@ -252,6 +252,9 @@ body:has(.header--transparent-capable) .hero--screen.hero--under-header { --hero
 .hero--adapt .hero__media > img, .hero--adapt .hero__media > picture > img, .hero--adapt .hero__media .hero__img { position: static; height: auto; }
 .hero--adapt .hero__media > .placeholder { position: static; aspect-ratio: 16/9; }
 @media (max-width: 767.98px) { .hero--screen { --hero-min: max(480px, calc(100svh - var(--hero-announcement) - var(--hero-header))); } .hero--large { --hero-min: 70svh; } }
+/* Phones, landscape photo and no mobile image: a 2:3 hero instead of full screen, so the crop keeps the whole bed
+   and the served slice is wide enough to stay sharp. Beats the under-header full-screen rule above by specificity. */
+@media (max-width: 767.98px) { .hero.hero--has-media.hero--phone-crop.hero--screen, .hero.hero--has-media.hero--phone-crop.hero--large { --hero-min: calc(100vw * 1.5); } }
 .hero__content { position: relative; z-index: 1; display: flex; padding-block: var(--space-10); pointer-events: none; }
 body:has(.header--transparent-capable) .hero--under-header .hero__content { padding-top: calc(var(--hero-header) + var(--space-8)); }
 .hero__copy { max-width: var(--hero-content-width, 640px); pointer-events: auto; --stack-gap: var(--space-5); }

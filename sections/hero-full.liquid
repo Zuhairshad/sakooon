@@ -24,7 +24,7 @@
   endif
 -%}
 <div
-  class="section section--flush hero hero--{{ s.height }} hero--{{ s.content_position }}{% if has_media %} hero--has-media hero--text-{{ s.text_color }}{% endif %} color-scheme-{{ s.color_scheme }}{% if overlay_header %} hero--under-header{% endif %}"
+  class="section section--flush hero hero--{{ s.height }} hero--{{ s.content_position }}{% if has_media %} hero--has-media hero--text-{{ s.text_color }}{% endif %}{% if s.video == blank and s.image != blank and s.image_mobile == blank %} hero--phone-crop{% endif %} color-scheme-{{ s.color_scheme }}{% if overlay_header %} hero--under-header{% endif %}"
   style="--hero-overlay: {{ s.overlay_opacity | divided_by: 100.0 }}; --hero-scrim: {{ s.scrim | divided_by: 100.0 }}; --hero-content-width: {{ s.content_width }}px;"
   {% if overlay_header %}data-header-overlay{% endif %}
 >
@@ -45,32 +45,37 @@
         </picture>
       {%- else -%}
         {%- comment -%}
-          No mobile image: phones get a centre crop of the same image at the phone frame ratio (~1:2), so they download
-          only that slice (Shopify image_url width + height + crop) instead of the whole landscape. Desktop is unchanged.
+          No mobile image: phones get a 2:3 centre crop of the same image (the hero is 2:3 on phones in this case, see
+          .hero--phone-crop), so a landscape photo keeps the whole bed in frame and stays sharp; they download only that
+          slice (Shopify image_url width + height + crop). Desktop is unchanged.
         {%- endcomment -%}
         {%- liquid
-          assign m_max = s.image.height | divided_by: 2
+          assign m_max = s.image.height | times: 2 | divided_by: 3
           if m_max > s.image.width
             assign m_max = s.image.width
           endif
           assign m_srcset = ''
-          assign m_widths = '260,390,520,780' | split: ','
+          assign m_widths = '390,520,780,1000' | split: ','
           for w in m_widths
             assign mw = w | plus: 0
             if mw > m_max
               break
             endif
-            assign mh = mw | times: 2
+            assign mh = mw | times: 3 | divided_by: 2
             assign m_url = s.image | image_url: width: mw, height: mh, crop: 'center'
             assign m_srcset = m_srcset | append: m_url | append: ' ' | append: mw | append: 'w, '
           endfor
-          if m_srcset == ''
-            assign mh = m_max | times: 2
+          assign m_last = mw | default: 0
+          if m_srcset == '' or m_last > m_max
+            comment
+              The widest slice the photo allows, so phones with 2-3x screens get every pixel there is.
+            endcomment
+            assign mh = m_max | times: 3 | divided_by: 2
             assign m_url = s.image | image_url: width: m_max, height: mh, crop: 'center'
-            assign m_srcset = m_url | append: ' ' | append: m_max | append: 'w, '
+            assign m_srcset = m_srcset | append: m_url | append: ' ' | append: m_max | append: 'w, '
           endif
           assign m_srcset = m_srcset | remove_last: ', '
-          assign m_h = m_max | times: 2
+          assign m_h = m_max | times: 3 | divided_by: 2
         -%}
         <picture>
           <source media="(max-width: 767px)" srcset="{{ m_srcset }}" sizes="100vw" width="{{ m_max }}" height="{{ m_h }}">
