@@ -138,7 +138,7 @@
         "tile-1": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-forest-green-lime-green.png",
+            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-black-white_2.png",
             "heading": "Two colours, one cover",
             "text": "",
             "button_label": "Shop duvet covers",
@@ -149,12 +149,12 @@
         "tile-2": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-dusty-blue.png",
-            "heading": "Quilted, soft and simple",
+            "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
+            "heading": "The winter duvet",
             "text": "",
-            "button_label": "Shop bed covers",
-            "link": "/collections/bed-covers",
-            "region_height": 44
+            "button_label": "Shop duvets",
+            "link": "/collections/duvets",
+            "region_height": 100
           }
         }
       },
