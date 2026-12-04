@@ -673,6 +673,18 @@ html.js:not(.reveal-off) .rich-text--statement .reveal:not(.is-visible) { transf
 .fabric-discovery__product-price { color: var(--color-foreground-muted); }
 .fabric-discovery__closeup img, .fabric-discovery__context img { transition: transform var(--duration-slow) var(--ease); }
 .fabric-discovery__closeup:hover img, .fabric-discovery__context:hover img { transform: scale(1.02); }
+/* Phones: all four fabrics visible as a 2x2 grid instead of a sideways scroller that hid half of them, and the
+   copy (name, overview, facts) first so a tap shows its text straight under the tabs; media follows. */
+@media (max-width: 767.98px) {
+  .fabric-discovery__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); overflow: visible; margin-bottom: var(--space-8); padding-bottom: 0; border-bottom: 0; }
+  .fabric-discovery__tab { min-width: 0; gap: var(--space-2); padding: 0 0 var(--space-3); font-size: 16px; border-bottom: var(--border-width) solid var(--color-border); }
+  .fabric-discovery__tab[aria-selected="true"] { border-bottom: 2px solid var(--color-foreground); padding-bottom: calc(var(--space-3) - 1px); }
+  .fabric-discovery__tab-label { min-width: 0; overflow-wrap: anywhere; text-align: start; }
+  .fabric-discovery__swatch { width: 32px; height: 32px; }
+  .fabric-discovery__panel { gap: var(--space-6); }
+  .fabric-discovery__media { order: 0; }
+  .fabric-discovery__actions { margin-top: var(--space-6); }
+}
 @media (min-width: 768px) {
   .fabric-discovery__tab { font-size: 22px; }
   .fabric-discovery__swatch { width: 48px; height: 48px; }

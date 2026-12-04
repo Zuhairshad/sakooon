@@ -86,7 +86,7 @@
           assign about_url = fabric.system.url
           assign care_line = ''
           if fabric.care.value != blank
-            assign care_line = fabric.care.value | strip_html | split: '. ' | first | strip | remove: '.' | append: '.'
+            assign care_line = fabric.care | metafield_tag | replace: '</li>', '. ' | replace: '</p>', '. ' | strip_html | strip_newlines | replace: '.. ', '. ' | split: '. ' | first | strip | remove: '.' | append: '.'
           endif
           assign care_guide_url = fabric.care_guide.value.url
           assign shop_name = tab_name | downcase
