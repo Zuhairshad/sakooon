@@ -9,7 +9,7 @@
         "heading_size": "h1",
         "text": "<p>How returns and exchanges work. We are finalising our policy, and each answer below will be filled in as soon as it is confirmed.</p>",
         "note": "",
-        "color_scheme": "paper",
+        "color_scheme": "white",
         "padding_top": 20,
         "padding_bottom": 48
       }
@@ -21,7 +21,7 @@
         "sticky": true,
         "style": "sidebar",
         "content_width": "page",
-        "color_scheme": "paper",
+        "color_scheme": "white",
         "help_heading": "Need help?",
         "help_text": "<p>Send us a message and we will help.</p>",
         "help_link_label": "Contact us",

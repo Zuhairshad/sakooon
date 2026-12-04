@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="{{ settings.color_schemes.paper.settings.background | default: '#F5F2EC' }}">
+  <meta name="theme-color" content="{{ settings.color_schemes.white.settings.background | default: '#FFFFFF' }}">
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
@@ -103,7 +103,7 @@
   {{ content_for_header }}
   {% render 'structured-data' %}
 </head>
-<body class="template-{{ request.page_type | handle }}{% if template.suffix %} template-{{ request.page_type | handle }}--{{ template.suffix | handle }}{% endif %} color-scheme-paper{% if settings.focus_ring_visible_always %} focus-always{% endif %}">
+<body class="template-{{ request.page_type | handle }}{% if template.suffix %} template-{{ request.page_type | handle }}--{{ template.suffix | handle }}{% endif %} color-scheme-white{% if settings.focus_ring_visible_always %} focus-always{% endif %}">
   {% render 'skip-link' %}
   {% sections 'header-group' %}
   <main id="MainContent" class="main-content" role="main" tabindex="-1">

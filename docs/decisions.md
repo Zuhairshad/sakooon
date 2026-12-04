@@ -124,3 +124,6 @@ longer applies. The campaign banner crops the main shot of a collage packshot (i
 
 ## 2026-12-04 D24: Post-hero intro statement instead of the promo band
 User decision, from Parachute's current homepage: after the hero, a white band with one large serif paragraph starting at column 8 of 12 (no heading, no button), 128/104px padding (halved on phones). Built as the rich-text `intro` layout; replaces the deep-green promo band from D23.
+
+## 2026-12-04 D25: White page background (Parachute)
+User decision: the site sits on white so the white header lines up with every page. `<body>` uses `color-scheme-white` (theme and password layouts, theme-color meta), and page-level sections that defaulted to paper (main templates, collection banner and grid, editorial heroes, guides, FAQ, contact, size and measurement guides) default to white. Paper, sand and sage stay as deliberate bands only: announcement bar (sand), homepage Shop by category and brand values (paper), fabric discovery (sage), About page alternating rows (paper), footer (sand).
