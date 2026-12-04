@@ -132,50 +132,6 @@
         "padding_bottom": 64
       }
     },
-    "highlights": {
-      "type": "product-highlights",
-      "blocks": {
-        "tab-sets": {
-          "type": "tab",
-          "settings": {
-            "label": "Sets",
-            "collection": "bed-sheets"
-          }
-        },
-        "tab-duvets": {
-          "type": "tab",
-          "settings": {
-            "label": "Duvets",
-            "collection": "duvets"
-          }
-        },
-        "tab-pillows": {
-          "type": "tab",
-          "settings": {
-            "label": "Pillows",
-            "collection": "pillows"
-          }
-        }
-      },
-      "block_order": [
-        "tab-sets",
-        "tab-duvets",
-        "tab-pillows"
-      ],
-      "settings": {
-        "eyebrow": "",
-        "heading": "Made for your bed",
-        "heading_size": "h3",
-        "products_to_show": 8,
-        "card_width": 256,
-        "image_ratio": "portrait",
-        "view_all_label": "Shop all",
-        "view_all_style": "primary",
-        "color_scheme": "white",
-        "padding_top": 64,
-        "padding_bottom": 88
-      }
-    },
     "campaign-tiles": {
       "type": "editorial-grid",
       "blocks": {
@@ -508,9 +464,8 @@
     "promo-band",
     "featured",
     "campaign-tiles",
-    "highlights",
-    "banner",
     "all-products",
+    "banner",
     "categories",
     "discovery",
     "values",
