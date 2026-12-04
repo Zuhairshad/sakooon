@@ -6,7 +6,7 @@
         "show_breadcrumbs": true,
         "heading": "",
         "content_width": "text",
-        "text": "<p>A pillow cover is the easiest way to keep a pillow fresh. Wash the cover often and give the pillow itself a little air.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "text": "<p>How to clean pillows and pillow covers and keep them fresh. A pillow cover is the easiest way to protect a pillow: wash the cover often and give the pillow itself a little air.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "padding_top": 80,
         "padding_bottom": 32,
         "heading_size": "h3"
@@ -91,11 +91,27 @@
             "question": "Can I wash the pillows themselves?",
             "answer": "<p>Only if the care label allows it. Otherwise spot-clean and air them, and keep them in a cover.</p>"
           }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When should I replace a pillow?",
+            "answer": "<p>Fold it in half. If it stays folded instead of springing back, or has lumps that will not plump out, it has lost its support.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why do pillows turn yellow?",
+            "answer": "<p>Sweat and natural oils build up over time. A pillow cover washed weekly, and regular airing, keep pillows fresher for longer.</p>"
+          }
         }
       },
       "block_order": [
         "q0",
-        "q1"
+        "q1",
+        "q2",
+        "q3"
       ],
       "settings": {
         "heading": "Questions",

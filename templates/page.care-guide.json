@@ -6,7 +6,7 @@
         "show_breadcrumbs": true,
         "heading": "",
         "content_width": "page",
-        "text": "<p>A little care keeps bedding soft and its colour fresh. These guides cover washing, drying and storing sheets, duvets and pillows.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "padding_top": 80,
         "padding_bottom": 64,
         "heading_size": "h3"
@@ -66,7 +66,6 @@
     },
     "fabrics": {
       "type": "fabric-guide",
-      "disabled": true,
       "settings": {
         "heading": "Care by fabric",
         "heading_size": "h4",
@@ -134,6 +133,61 @@
         "padding_top": 0,
         "padding_bottom": 80
       }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How often should I wash bed sheets?",
+            "answer": "<p>Most people wash sheets once a week, and more often in hot, humid weather. Pillow covers can be washed more often, as they are closest to skin and hair.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What temperature should I wash cotton bedsheets at?",
+            "answer": "<p>Follow the care label first. Our Quilted Bed Sheet Set is machine washable at 40°C. A cool or warm wash with a mild detergent is gentle on most cotton and cotton satin.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I stop bed sheets fading in the sun?",
+            "answer": "<p>Dry coloured sheets in the shade or inside out, and bring them in as soon as they are dry. Strong summer sun on a rooftop or balcony can fade colour over time.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why do my sheets feel stiff after washing?",
+            "answer": "<p>Too much detergent, or hard water, can leave cotton feeling stiff. Measure your detergent, add an extra rinse and shake sheets out well before drying.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store bedding in the monsoon?",
+            "answer": "<p>Make sure everything is completely dry before you fold it, and keep it in a cool, dry cupboard away from damp walls. A cotton bag lets fabric breathe, where plastic traps moisture.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Bedding care questions",
+        "heading_size": "h4",
+        "content_width": "text",
+        "structured_data": true,
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
@@ -141,6 +195,7 @@
     "types",
     "fabrics",
     "symbols",
+    "faq",
     "last"
   ]
 }

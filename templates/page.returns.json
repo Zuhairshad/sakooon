@@ -7,7 +7,7 @@
         "show_breadcrumbs": false,
         "heading": "",
         "heading_size": "h1",
-        "text": "<p>How returns and exchanges work. We are finalising our policy, and each answer below will be filled in as soon as it is confirmed.</p>",
+        "text": "<p>Returns and exchanges within 7 days of delivery. The cost of sending an item back is paid by the customer.</p>",
         "note": "",
         "color_scheme": "white",
         "padding_top": 20,
@@ -44,21 +44,21 @@
           "type": "question",
           "settings": {
             "question": "Can I exchange an item?",
-            "answer": ""
+            "answer": "<p>Yes. You can return or exchange an item within 7 days of receiving it.</p>"
           }
         },
         "q_1_2": {
           "type": "question",
           "settings": {
             "question": "How long do I have to ask for an exchange?",
-            "answer": ""
+            "answer": "<p>7 days from the day you receive your order.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "How do I start an exchange?",
-            "answer": ""
+            "answer": "<p>Write to us through our <a href=\"/pages/contact\">contact page</a> within 7 days of delivery with your order number and the item you want to return or exchange. We will reply with the return address and next steps.</p>"
           }
         },
         "group_2": {
@@ -72,28 +72,28 @@
           "type": "question",
           "settings": {
             "question": "Can I return an item for a refund?",
-            "answer": ""
+            "answer": "<p>Yes, within 7 days of receiving it. Please send items back unused, unwashed and in their original packaging, so they can be checked and accepted.</p>"
           }
         },
         "q_2_2": {
           "type": "question",
           "settings": {
             "question": "Which items can't be returned?",
-            "answer": ""
+            "answer": "<p>Items that have been used or washed, or that come back without their original packaging, cannot be accepted.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "Who pays for return delivery?",
-            "answer": ""
+            "answer": "<p>The cost of sending an item back is paid by the customer.</p>"
           }
         },
         "q_2_4": {
           "type": "question",
           "settings": {
             "question": "When will I receive my refund?",
-            "answer": ""
+            "answer": "<p>Once your return reaches us and has been checked, we will confirm your refund and how it will be paid.</p>"
           }
         }
       },
@@ -110,7 +110,7 @@
       ],
       "settings": {
         "content_width": "page",
-        "structured_data": false,
+        "structured_data": true,
         "padding_top": 0,
         "padding_bottom": 96,
         "layout": "stacked"

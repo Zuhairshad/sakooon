@@ -7,7 +7,7 @@
         "show_breadcrumbs": false,
         "heading": "",
         "heading_size": "h1",
-        "text": "<p>Answers to the questions we hear most. Some answers about delivery and returns are still being finalised and will appear here soon.</p>",
+        "text": "<p>Answers to the questions we hear most about ordering, delivery across Pakistan, cash on delivery, sizes, care and returns.</p>",
         "note": "",
         "color_scheme": "white",
         "padding_top": 20,
@@ -44,21 +44,21 @@
           "type": "question",
           "settings": {
             "question": "How do I change or cancel my order?",
-            "answer": ""
+            "answer": "<p>Contact us as soon as you can through our <a href=\"/pages/contact\">contact page</a> with your order number. We will do our best to change or cancel it before it is dispatched.</p>"
           }
         },
         "q_1_2": {
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": ""
+            "answer": "<p>We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "Can I order by WhatsApp or phone?",
-            "answer": ""
+            "answer": "<p>Please place your order on our website, where you can see every size, colour and price. If you need help with an order, write to us through our <a href=\"/pages/contact\">contact page</a>.</p>"
           }
         },
         "group_2": {
@@ -72,28 +72,28 @@
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": ""
+            "answer": "<p>We deliver across Pakistan.</p>"
           }
         },
         "q_2_2": {
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": ""
+            "answer": "<p>Delivery takes 5 to 7 days from the day your order is confirmed.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "How much does delivery cost?",
-            "answer": ""
+            "answer": "<p>Delivery costs Rs. 250 per order, added at checkout.</p>"
           }
         },
         "q_2_4": {
           "type": "question",
           "settings": {
             "question": "Do you offer cash on delivery?",
-            "answer": ""
+            "answer": "<p>Yes. We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "group_3": {
@@ -170,21 +170,21 @@
           "type": "question",
           "settings": {
             "question": "Can I exchange an item?",
-            "answer": ""
+            "answer": "<p>You can return or exchange an item within 7 days of receiving it. The cost of sending an item back is paid by the customer.</p>"
           }
         },
         "q_5_2": {
           "type": "question",
           "settings": {
             "question": "Can I return an item for a refund?",
-            "answer": ""
+            "answer": "<p>You can return or exchange an item within 7 days of receiving it. Please send items back unused, unwashed and in their original packaging, so they can be checked and accepted. The cost of sending an item back is paid by the customer.</p>"
           }
         },
         "q_5_3": {
           "type": "question",
           "settings": {
             "question": "How do I start a return or exchange?",
-            "answer": ""
+            "answer": "<p>Write to us through our <a href=\"/pages/contact\">contact page</a> within 7 days of delivery with your order number and the item you want to return or exchange. We will reply with the return address and next steps.</p>"
           }
         }
       },

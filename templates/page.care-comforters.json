@@ -6,7 +6,7 @@
         "show_breadcrumbs": true,
         "heading": "",
         "content_width": "text",
-        "text": "<p>A duvet filling lasts longest when the cover does most of the work. Wash the cover often and the filling rarely.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "text": "<p>How to look after a duvet filling and its duvet cover. A duvet lasts longest when the cover does most of the work: wash the cover often and the filling rarely.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "padding_top": 80,
         "padding_bottom": 32,
         "heading_size": "h3"
@@ -100,11 +100,27 @@
             "question": "Can I wash a duvet filling at home?",
             "answer": "<p>Only if the care label allows it and it fits loosely in your machine. If in doubt, use a laundry service.</p>"
           }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How often should I wash a duvet cover?",
+            "answer": "<p>As often as your sheets, around once a week. The cover protects the filling, so keeping it clean keeps the duvet fresh.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I air my duvet in the sun?",
+            "answer": "<p>Airing a duvet in fresh air helps it stay fresh, but keep it out of strong direct sun for long periods and bring it in once it has aired.</p>"
+          }
         }
       },
       "block_order": [
         "q0",
-        "q1"
+        "q1",
+        "q2",
+        "q3"
       ],
       "settings": {
         "heading": "Questions",

@@ -6,7 +6,7 @@
         "show_breadcrumbs": true,
         "heading": "",
         "content_width": "page",
-        "text": "<p>Every fabric feels, breathes and wears differently. Use this guide to compare them and find the one that suits the way you sleep.</p>",
+        "text": "<p>Cotton satin, quilted cotton and microfibre: how each of our bedding fabrics is made, how it feels and how to look after it, so you can choose the right bed sheets, duvet and pillows for the way you sleep.</p>",
         "padding_top": 80,
         "padding_bottom": 64,
         "heading_size": "h3"
@@ -19,8 +19,8 @@
         "limit": 12,
         "columns": 3,
         "show_summary": true,
-        "show_ratings": true,
-        "show_filters": true,
+        "show_ratings": false,
+        "show_filters": false,
         "filter_by": "weave",
         "card_link_label": "Read more",
         "padding_top": 0,
@@ -33,7 +33,7 @@
     "compare": {
       "type": "fabric-compare",
       "settings": {
-        "heading": "Compare fabrics",
+        "heading": "Compare our fabrics",
         "show_images": true,
         "padding_top": 0,
         "padding_bottom": 80
@@ -54,7 +54,7 @@
           "type": "list",
           "settings": {
             "style": "divided",
-            "text": "<ul><li><strong>Run warm at night?</strong> Look for high breathability and a cooler position on the warmth scale.</li><li><strong>Prefer a soft, lived-in feel?</strong> Look for softness and a washed or brushed finish.</li><li><strong>Want something that lasts?</strong> Compare durability and follow the care guide from the first wash.</li></ul>"
+            "text": "<ul><li><strong>Want a smooth, polished bed?</strong> Choose cotton satin. Its soft sheen and yarn-dyed colour suit a neat, coordinated bedroom.</li><li><strong>Want one set for summer and winter?</strong> Choose quilted cotton. It is light on warm nights and adds a cosy layer when the weather turns cold.</li><li><strong>Need warmth in winter?</strong> Add our 220 GSM microfibre duvet filling inside a duvet cover.</li><li><strong>Want pillows that keep their shape?</strong> Our cotton and microfibre pillows give plush, even support.</li></ul>"
           }
         }
       },
@@ -74,36 +74,53 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "What does thread count tell me?",
-            "answer": "<p>Explain what thread count measures and why it is only one part of how a fabric feels.</p>"
+            "question": "What is the difference between cotton satin and plain cotton?",
+            "answer": "<p>Cotton satin, also called cotton sateen, is cotton woven so that more of each thread lies on the surface. It feels smoother and has a soft sheen, where plain-weave cotton looks matte.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Will my sheets soften over time?",
-            "answer": "<p>Describe how each fabric changes with washing and use.</p>"
+            "question": "Will yarn-dyed colours fade?",
+            "answer": "<p>Yarn-dyed fabric is coloured before it is woven, so the colour is in the thread itself and stays rich for longer. Washing with similar colours and drying in the shade help it last.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Which fabric is best for warm sleepers?",
-            "answer": "<p>Point customers to the breathability and warmth ratings above.</p>"
+            "question": "Which bed sheets are best for summer in Pakistan?",
+            "answer": "<p>Our quilted cotton bed sheet set is light enough for warm summer nights and adds a soft, cosy layer in winter, so it works all year round.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What does 220 GSM mean for a duvet filling?",
+            "answer": "<p>GSM is the weight of the filling per square metre. Our 220 GSM duvet filling gives a warm, comfortable layer for winter nights without feeling bulky.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What is ultrasonic quilting?",
+            "answer": "<p>Instead of thread, the layers are joined with ultrasonic heat to create the raised pattern. There are no stitches to break and no loose threads, even after many washes.</p>"
           }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3"
+        "q3",
+        "q4",
+        "q5"
       ],
       "settings": {
         "heading": "Fabric questions",
         "heading_size": "h4",
         "content_width": "text",
         "padding_top": 0,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "structured_data": true
       }
     }
   },

@@ -6,7 +6,7 @@
         "show_breadcrumbs": true,
         "heading": "",
         "content_width": "text",
-        "text": "<p>Cotton sheets get softer with use when they are washed gently and dried with a little patience. Here is what helps.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "text": "<p>How to wash, dry, iron and store cotton bed sheets and pillow covers. Cotton and cotton satin sheets get softer with use when they are washed gently and dried with a little patience.</p><p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "padding_top": 80,
         "padding_bottom": 32,
         "heading_size": "h3"
@@ -30,7 +30,7 @@
           "settings": {
             "icon": "wash",
             "heading": "Washing",
-            "text": "<ul><li>Wash new sheets and pillow covers once before you use them.</li><li>Wash with similar colours. Strong shades and two-tone sets are best washed on their own for the first few washes.</li><li>Use a mild detergent and a cool or warm wash, around 30 to 40°C, unless the label says otherwise.</li><li>Avoid bleach. It weakens cotton and can fade colour.</li><li>Leave room in the drum so the sheets can move and rinse properly.</li></ul>"
+            "text": "<ul><li>Wash new sheets and pillow covers once before you use them.</li><li>Wash with similar colours. Strong shades and two-tone sets are best washed on their own for the first few washes.</li><li>Use a mild detergent and a cool or warm wash, around 30 to 40°C, unless the label says otherwise.</li><li>Avoid bleach. It weakens cotton and can fade colour.</li><li>Leave room in the drum so the sheets can move and rinse properly.</li><li>Hard water can leave cotton feeling stiff. Use a little less detergent and add an extra rinse.</li></ul>"
           }
         },
         "t1": {
@@ -38,7 +38,7 @@
           "settings": {
             "icon": "tumble",
             "heading": "Drying",
-            "text": "<ul><li>Line dry in the shade where you can. Strong sun can fade colour over time.</li><li>If you use a dryer, choose a low heat and take the sheets out while they are still very slightly damp.</li><li>Shake each piece out and smooth it by hand to keep creases down.</li></ul>"
+            "text": "<ul><li>Line dry in the shade where you can. Strong sun can fade colour over time.</li><li>If you use a dryer, choose a low heat and take the sheets out while they are still very slightly damp.</li><li>Shake each piece out and smooth it by hand to keep creases down.</li><li>In strong summer sun, dry coloured sheets inside out and bring them in as soon as they are dry.</li></ul>"
           }
         },
         "t2": {
@@ -54,7 +54,7 @@
           "settings": {
             "icon": "moon",
             "heading": "Storing",
-            "text": "<ul><li>Store sheets clean and completely dry.</li><li>Fold them loosely and keep them in a cool, dry cupboard, away from damp walls.</li><li>A cotton bag or pillowcase lets fabric breathe better than plastic.</li></ul>"
+            "text": "<ul><li>Store sheets clean and completely dry.</li><li>Fold them loosely and keep them in a cool, dry cupboard, away from damp walls.</li><li>A cotton bag or pillowcase lets fabric breathe better than plastic.</li><li>In humid monsoon weather, check sheets are fully dry before folding to keep musty smells and mildew away.</li></ul>"
           }
         }
       },
@@ -123,12 +123,36 @@
             "question": "Why do sheets pill?",
             "answer": "<p>Pilling usually comes from friction. Washing with rough items such as towels or jeans makes it worse. Wash sheets with similar fabrics, use a gentle cycle and avoid over-drying.</p>"
           }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Should I wash new bed sheets before using them?",
+            "answer": "<p>Yes. A first wash softens the fabric and removes any finish left from making it. Wash new sets on their own the first time.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I iron quilted bed sheets?",
+            "answer": "<p>We suggest not ironing quilted or embossed fabric, as heat and pressure can flatten the raised pattern. Smooth it by hand as it dries instead; it resists wrinkles.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I keep cotton satin smooth?",
+            "answer": "<p>Wash on a gentle cycle with similar fabrics, avoid bleach, and if you iron, use a low to medium setting on the reverse to protect the sheen.</p>"
+          }
         }
       },
       "block_order": [
         "q0",
         "q1",
-        "q2"
+        "q2",
+        "q3",
+        "q4",
+        "q5"
       ],
       "settings": {
         "heading": "Questions",

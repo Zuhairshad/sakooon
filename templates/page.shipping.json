@@ -7,7 +7,7 @@
         "show_breadcrumbs": false,
         "heading": "",
         "heading_size": "h1",
-        "text": "<p>How delivery works. We are finalising our delivery details, and each answer below will be filled in as soon as it is confirmed.</p>",
+        "text": "<p>Delivery across Pakistan in 5 to 7 days, for Rs. 250 per order, with cash on delivery.</p>",
         "note": "",
         "color_scheme": "white",
         "padding_top": 20,
@@ -44,28 +44,28 @@
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": ""
+            "answer": "<p>We deliver across Pakistan.</p>"
           }
         },
         "q_1_2": {
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": ""
+            "answer": "<p>Delivery takes 5 to 7 days from the day your order is confirmed.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "How much does delivery cost?",
-            "answer": ""
+            "answer": "<p>Delivery costs Rs. 250 per order, added at checkout.</p>"
           }
         },
         "q_1_4": {
           "type": "question",
           "settings": {
             "question": "Do you offer cash on delivery?",
-            "answer": ""
+            "answer": "<p>Yes. We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "group_2": {
@@ -79,21 +79,21 @@
           "type": "question",
           "settings": {
             "question": "How do I track my order?",
-            "answer": ""
+            "answer": "<p>If you want to know where your order is, write to us through our <a href=\"/pages/contact\">contact page</a> with your order number and we will check with the courier.</p>"
           }
         },
         "q_2_2": {
           "type": "question",
           "settings": {
             "question": "What if my order is late?",
-            "answer": ""
+            "answer": "<p>Orders usually arrive within 5 to 7 days. If yours has not arrived after 7 days, write to us with your order number and we will look into it.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged?",
-            "answer": ""
+            "answer": "<p>Write to us within 7 days of delivery with your order number and a photo of the item and its packaging, and we will help you sort it out.</p>"
           }
         }
       },
@@ -110,7 +110,7 @@
       ],
       "settings": {
         "content_width": "page",
-        "structured_data": false,
+        "structured_data": true,
         "padding_top": 0,
         "padding_bottom": 96,
         "layout": "stacked"

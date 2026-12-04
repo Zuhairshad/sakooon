@@ -51,7 +51,7 @@
         "show_phone": true,
         "show_order": true,
         "show_topic": true,
-        "side_text": "<p><strong>Before you write</strong></p><p>Many answers are already in our <a href=\"/pages/size-guide\">size guide</a> and <a href=\"/pages/care-guide\">care guides</a>.</p>",
+        "side_text": "<p><strong>Before you write</strong></p><p>Many answers are already in our <a href=\"/pages/faq\">FAQ</a>, <a href=\"/pages/shipping\">delivery</a> and <a href=\"/pages/returns\">returns</a> pages, and in our <a href=\"/pages/size-guide\">size guide</a> and <a href=\"/pages/care-guide\">care guides</a>.</p>",
         "padding_top": 0,
         "padding_bottom": 80,
         "topics": "Order help\nProduct question\nSizes and care\nOther",

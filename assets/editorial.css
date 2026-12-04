@@ -428,7 +428,8 @@ blog-load-more { display: block; }
 .fabric-panel { border: var(--border-width) solid var(--color-foreground); }
 .fabric-panel[hidden] { display: none; }
 .fabric-panel__banner { position: relative; aspect-ratio: 21 / 10; }
-.fabric-panel__name { position: absolute; left: var(--space-6); bottom: var(--space-5); margin: 0; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
+.fabric-panel__banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 70%); pointer-events: none; } /* keeps the white name legible on light photos (white duvets, pillows) */
+.fabric-panel__name { position: absolute; left: var(--space-6); bottom: var(--space-5); margin: 0; z-index: 1; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
 .fabric-panel__name a { color: inherit; text-decoration: none; }
 .fabric-panel__name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .fabric-panel__body { display: grid; gap: var(--space-8); padding: var(--space-6) var(--space-5) var(--space-8); }
