@@ -462,7 +462,10 @@ body:has(.header--transparent-capable) .hero--under-header .hero__content { padd
 
 /* ---------- Image with text ---------- */
 .image-with-text__grid { display: grid; gap: var(--space-8); }
-.image-with-text__copy { --stack-gap: var(--space-4); max-width: 520px; }
+.image-with-text__copy { --stack-gap: var(--space-5); max-width: 640px; }
+/* Lead-size body: 16px copy read as a caption beside a half-page image */
+.image-with-text__text { font-size: calc(clamp(18px, 1.35vw, 21px) * var(--body-scale, 1)); line-height: 1.6; }
+.image-with-text__copy .button { font-size: var(--text-md); }
 @media (min-width: 768px) {
   .image-with-text__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--space-8), 6vw, 96px); }
   .image-with-text--wide .image-with-text__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
