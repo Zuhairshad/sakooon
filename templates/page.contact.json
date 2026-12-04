@@ -26,10 +26,10 @@
           "type": "column",
           "settings": {
             "icon": "info",
-            "heading": "Help with an order",
-            "text": "<p>Answers about orders, delivery, sizes and care.</p>",
-            "link_label": "Read the FAQ",
-            "link_url": "/pages/faq"
+            "heading": "Sizes and care",
+            "text": "<p>Find your size and how to look after your bedding.</p>",
+            "link_label": "Read the size guide",
+            "link_url": "/pages/size-guide"
           }
         }
       },
@@ -51,7 +51,7 @@
         "show_phone": true,
         "show_order": true,
         "show_topic": true,
-        "side_text": "<p><strong>Before you write</strong></p><p>Many answers are already in our <a href=\"/pages/faq\">FAQ</a>, <a href=\"/pages/size-guide\">size guide</a> and <a href=\"/pages/care-guide\">care guides</a>.</p>",
+        "side_text": "<p><strong>Before you write</strong></p><p>Many answers are already in our <a href=\"/pages/size-guide\">size guide</a> and <a href=\"/pages/care-guide\">care guides</a>.</p>",
         "padding_top": 0,
         "padding_bottom": 80,
         "topics": "Order help\nProduct question\nSizes and care\nOther",
