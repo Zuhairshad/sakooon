@@ -540,6 +540,20 @@ body:has(.header--transparent-capable) .hero--under-header .hero__content { padd
   .rich-text--split.rich-text--narrow .rich-text__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--space-6); }
 }
 
+/* Intro statement (Parachute's post-hero intro): white band, no heading or button, one large serif paragraph that
+   starts at column 8 of a full-width 12-column grid. Full width on purpose: overrides the 1440px text cap above. */
+.section-rich-text .rich-text--intro .rich-text__inner { max-width: none; }
+.rich-text--intro .rich-text__text {
+  max-width: none; opacity: 1; color: var(--color-foreground);
+  font-family: var(--font-heading-family); font-style: var(--font-heading-style); font-weight: var(--font-heading-weight);
+  font-size: clamp(22px, 1.6vw, 30px); line-height: 1.16; letter-spacing: -0.01em; text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .rich-text--intro .rich-text__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-2); }
+  .rich-text--intro .rich-text__head, .rich-text--intro .rich-text__body { grid-column: 8 / -1; }
+}
+@media (max-width: 767.98px) { .section.rich-text--intro { padding-top: calc(var(--section-pt) / 2); padding-bottom: calc(var(--section-pb) / 2); } }
+
 /* ---------- Rich text: statement layout (centred title page) ----------
    Mark, heading, dictionary line between hairlines, paragraph, text link; all centred in a 960px column.
    Paper tints use the scheme foreground (paper on ink) at fixed opacities; no colour values here. */

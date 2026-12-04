@@ -121,3 +121,6 @@ User decision: the homepage follows Parachute's sequence again, minus the lifest
 campaign tiles, tabbed full-collection rail (All, Bed sheets, Duvet covers, Bed covers), campaign banner,
 shop by category, fabric discovery, brand values (kept), service strip. The promo band after the hero returns, so D21 no
 longer applies. The campaign banner crops the main shot of a collage packshot (image-banner `region_height`).
+
+## 2026-12-04 D24: Post-hero intro statement instead of the promo band
+User decision, from Parachute's current homepage: after the hero, a white band with one large serif paragraph starting at column 8 of 12 (no heading, no button), 128/104px padding (halved on phones). Built as the rich-text `intro` layout; replaces the deep-green promo band from D23.

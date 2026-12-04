@@ -320,18 +320,18 @@
     "promo-band": {
       "type": "rich-text",
       "settings": {
-        "layout": "split",
-        "width": "narrow",
+        "layout": "intro",
+        "width": "page",
         "eyebrow": "",
-        "heading": "The word for calm",
+        "heading": "",
         "heading_size": "h3",
-        "text": "<p>Sukoon is Urdu for calm. It is how we want a bed to feel at the end of the day: soft, simple and easy to come home to. <a href=\"/pages/about\" title=\"About\">Our story</a></p>",
+        "text": "<p>Soft, simple bedding designed in Pakistan, in cotton satin and quilted cotton, for the quiet hour at the end of every day.</p>",
         "button_label": "",
         "button_link": "",
         "button_style": "tertiary",
-        "color_scheme": "ink",
-        "padding_top": 48,
-        "padding_bottom": 56
+        "color_scheme": "white",
+        "padding_top": 128,
+        "padding_bottom": 104
       }
     },
     "banner": {
