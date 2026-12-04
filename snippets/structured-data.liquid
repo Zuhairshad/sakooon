@@ -27,9 +27,10 @@
     "@type": "WebSite",
     "name": {{ shop.name | json }},
     "url": {{ request.origin | json }},
+    {%- assign search_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
     "potentialAction": {
       "@type": "SearchAction",
-      "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+      "target": {{ search_target | json }},
       "query-input": "required name=search_term_string"
     }
   }
