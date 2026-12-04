@@ -14,7 +14,11 @@
   assign fit_max = 4
   assign all_fit = true
   for block in section.blocks
-    assign n = block.settings.collection.products.size | default: 0 | at_most: s.products_to_show
+    assign tab_collection = block.settings.collection
+    if block.settings.all_products
+      assign tab_collection = collections.all
+    endif
+    assign n = tab_collection.products.size | default: 0 | at_most: s.products_to_show
     if n == 0 or n > fit_max
       assign all_fit = false
     endif
@@ -38,6 +42,9 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign collection = block.settings.collection
+          if block.settings.all_products
+            assign collection = collections.all
+          endif
           assign count = collection.products.size | default: 0 | at_most: s.products_to_show
           assign fit = false
           if count > 0 and count <= fit_max
@@ -101,7 +108,8 @@
       "type": "tab", "name": "Tab",
       "settings": [
         { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title." },
-        { "type": "collection", "id": "collection", "label": "Collection" }
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "checkbox", "id": "all_products", "label": "Show all products", "default": false, "info": "Ignores the collection above and shows the whole catalogue." }
       ]
     }
   ],

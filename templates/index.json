@@ -401,18 +401,49 @@
       }
     },
     "all-products": {
-      "type": "featured-collection",
+      "type": "product-highlights",
+      "blocks": {
+        "tab-all": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "all_products": true
+          }
+        },
+        "tab-sheets": {
+          "type": "tab",
+          "settings": {
+            "label": "Bed sheets",
+            "collection": "bed-sheets"
+          }
+        },
+        "tab-covers": {
+          "type": "tab",
+          "settings": {
+            "label": "Duvet covers",
+            "collection": "duvet-covers"
+          }
+        },
+        "tab-bedcovers": {
+          "type": "tab",
+          "settings": {
+            "label": "Bed covers",
+            "collection": "bed-covers"
+          }
+        }
+      },
+      "block_order": [
+        "tab-all",
+        "tab-sheets",
+        "tab-covers",
+        "tab-bedcovers"
+      ],
       "settings": {
-        "all_products": true,
         "eyebrow": "",
-        "heading": "The full collection",
+        "heading": "Our full collection",
         "heading_size": "h3",
-        "text": "",
-        "link_label": "",
         "products_to_show": 12,
-        "layout": "carousel",
         "card_width": 256,
-        "columns_desktop": 4,
         "image_ratio": "portrait",
         "view_all_label": "Shop all bedding",
         "view_all_style": "primary",

@@ -118,6 +118,6 @@ User instruction (to shad-2d): use the heading font for all headings across the 
 
 ## 2026-12-04 D23: Homepage back on the Parachute section order (supersedes D21)
 User decision: the homepage follows Parachute's sequence again, minus the lifestyle feature: hero, promo band, featured rail,
-campaign tiles, tabbed highlights, campaign banner, second rail (all products, since the catalogue has no "new" set),
+campaign tiles, tabbed highlights, campaign banner, second tabbed rail (All, Bed sheets, Duvet covers, Bed covers; Parachute tabs its second rail too),
 shop by category, fabric discovery, brand values (kept), service strip. The promo band after the hero returns, so D21 no
 longer applies. The campaign banner crops the main shot of a collage packshot (image-banner `region_height`).
