@@ -367,13 +367,13 @@
         "layout": "split",
         "width": "narrow",
         "eyebrow": "",
-        "heading": "Sukoon is the Urdu word for calm",
+        "heading": "The word for calm",
         "heading_size": "h3",
-        "text": "<p>It is how we want a bed to feel at the end of the day: soft, simple and easy to come home to.</p>",
-        "button_label": "Our story",
-        "button_link": "/pages/about",
+        "text": "<p>Sukoon is Urdu for calm. It is how we want a bed to feel at the end of the day: soft, simple and easy to come home to. <a href=\"/pages/about\" title=\"About\">Our story</a></p>",
+        "button_label": "",
+        "button_link": "",
         "button_style": "tertiary",
-        "color_scheme": "sage",
+        "color_scheme": "ink",
         "padding_top": 48,
         "padding_bottom": 56
       }

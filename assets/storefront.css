@@ -530,6 +530,16 @@ body:has(.header--transparent-capable) .hero--under-header .hero__content { padd
   max-width: calc(1440px + 2 * var(--page-gutter));
 }
 
+/* Promo band (Parachute): 800px measure, heading left / one or two lines right, 32px serif heading (24 below 768).
+   Sits after the width-discipline rule above, which would otherwise widen the narrow band to 1440px. */
+.section-rich-text .rich-text--narrow .rich-text__inner { max-width: calc(800px + 2 * var(--page-gutter)); }
+.rich-text--split.rich-text--narrow .rich-text__heading { font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1; }
+.rich-text--split.rich-text--narrow .rich-text__text { font-size: 16px; line-height: 1.35; opacity: 1; }
+.rich-text--split.rich-text--narrow .rich-text__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 768px) {
+  .rich-text--split.rich-text--narrow .rich-text__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--space-6); }
+}
+
 /* ---------- Rich text: statement layout (centred title page) ----------
    Mark, heading, dictionary line between hairlines, paragraph, text link; all centred in a 960px column.
    Paper tints use the scheme foreground (paper on ink) at fixed opacities; no colour values here. */
