@@ -47,7 +47,7 @@
           "type": "mega_promo",
           "settings": {
             "menu_item": "Bedding",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-ivory.webp",
+            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-ivory.png",
             "heading": "Quilted Bed Sheet Set",
             "link": "/products/quilted-bed-sheet-set-king"
           }
@@ -56,7 +56,7 @@
           "type": "mega_promo",
           "settings": {
             "menu_item": "Bedding",
-            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-grey-white.webp",
+            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-grey-white.png",
             "heading": "Two-Tone Duvet Cover Set",
             "link": "/products/two-tone-duvet-cover-set-king"
           }
@@ -65,7 +65,7 @@
           "type": "mega_promo",
           "settings": {
             "menu_item": "Bedding",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-plaid_09356759-f1d1-408e-8f60-4d06325cfa8e.webp",
+            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-plaid_09356759-f1d1-408e-8f60-4d06325cfa8e.png",
             "heading": "Yarn-Dyed Cotton Satin Sheet Set",
             "link": "/products/yarn-dyed-cotton-satin-bed-sheet-set-king"
           }

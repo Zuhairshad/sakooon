@@ -23,7 +23,7 @@
         "text"
       ],
       "settings": {
-        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.webp",
+        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.jpg",
         "height": "large",
         "content_position": "bottom-left",
         "content_width": 760,
@@ -36,7 +36,7 @@
     "why": {
       "type": "image-with-text",
       "settings": {
-        "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-piping-detail.webp",
+        "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-piping-detail.jpg",
         "image_position": "left",
         "image_width": "half",
         "image_ratio": "portrait",
@@ -56,7 +56,7 @@
     "cotton": {
       "type": "image-with-text",
       "settings": {
-        "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-grey-gingham_daae4f68-d687-4934-9c8c-8306a5cf9d58.webp",
+        "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-grey-gingham_daae4f68-d687-4934-9c8c-8306a5cf9d58.png",
         "image_position": "right",
         "image_width": "half",
         "image_ratio": "portrait",
@@ -76,7 +76,7 @@
     "care": {
       "type": "image-with-text",
       "settings": {
-        "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-black-white_2.webp",
+        "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-black-white_2.png",
         "image_position": "left",
         "image_width": "half",
         "image_ratio": "portrait",
@@ -100,7 +100,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-sheets",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.webp",
+            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.png",
             "label": ""
           }
         },
@@ -108,7 +108,7 @@
           "type": "category",
           "settings": {
             "collection": "duvet-covers",
-            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-rust-peach_2.webp",
+            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-rust-peach_2.png",
             "label": ""
           }
         },
@@ -116,7 +116,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-covers",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.webp",
+            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
             "label": ""
           }
         },
@@ -132,7 +132,7 @@
           "type": "category",
           "settings": {
             "collection": "pillows",
-            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.webp",
+            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "label": ""
           }
         }

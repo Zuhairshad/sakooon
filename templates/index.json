@@ -35,7 +35,7 @@
         "buttons"
       ],
       "settings": {
-        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.webp",
+        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.jpg",
         "height": "screen",
         "content_position": "bottom-left",
         "content_width": 640,
@@ -74,7 +74,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-sheets",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.webp",
+            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.png",
             "label": ""
           }
         },
@@ -82,7 +82,7 @@
           "type": "category",
           "settings": {
             "collection": "duvet-covers",
-            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-rust-peach_2.webp",
+            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-rust-peach_2.png",
             "label": ""
           }
         },
@@ -90,7 +90,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-covers",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.webp",
+            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
             "label": ""
           }
         },
@@ -106,7 +106,7 @@
           "type": "category",
           "settings": {
             "collection": "pillows",
-            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.webp",
+            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "label": ""
           }
         }
@@ -182,7 +182,7 @@
         "tile-1": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-forest-green-lime-green.webp",
+            "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-forest-green-lime-green.png",
             "heading": "Two colours, one cover",
             "text": "",
             "button_label": "Shop duvet covers",
@@ -193,7 +193,7 @@
         "tile-2": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-dusty-blue.webp",
+            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-dusty-blue.png",
             "heading": "Quilted, soft and simple",
             "text": "",
             "button_label": "Shop bed covers",
@@ -233,9 +233,9 @@
           "settings": {
             "fabric": "cotton-satin",
             "name": "Cotton satin",
-            "closeup_image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-polka-dot_6a4871fb-0649-4c2d-b69f-a89007a3cfc8.webp",
+            "closeup_image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-polka-dot_6a4871fb-0649-4c2d-b69f-a89007a3cfc8.png",
             "region": "67,76.6,33,23.4",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-polka-dot_6a4871fb-0649-4c2d-b69f-a89007a3cfc8.webp",
+            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-blue-polka-dot_6a4871fb-0649-4c2d-b69f-a89007a3cfc8.png",
             "region_height": 54,
             "show_context": true,
             "products": [
@@ -249,9 +249,9 @@
           "settings": {
             "fabric": "quilted-cotton",
             "name": "Quilted cotton",
-            "closeup_image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.webp",
+            "closeup_image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
             "region": "35,71,30.5,29",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.webp",
+            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
             "region_height": 44,
             "show_context": true,
             "products": [
@@ -279,9 +279,9 @@
           "settings": {
             "fabric": "cotton-microfibre",
             "name": "Cotton & microfibre",
-            "closeup_image": "shopify://shop_images/sakooon-duvet-comfort-pillow-piping-detail.webp",
+            "closeup_image": "shopify://shop_images/sakooon-duvet-comfort-pillow-piping-detail.jpg",
             "region": "",
-            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.webp",
+            "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "region_height": 100,
             "show_context": true,
             "products": [
@@ -350,7 +350,7 @@
         "heading": "Bedding that keeps things simple",
         "heading_size": "h1",
         "text": "",
-        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.webp",
+        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.jpg",
         "media_position": "left",
         "columns": 3,
         "image_ratio": "4/5",
