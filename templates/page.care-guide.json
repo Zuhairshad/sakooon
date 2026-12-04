@@ -66,6 +66,7 @@
     },
     "fabrics": {
       "type": "fabric-guide",
+      "disabled": true,
       "settings": {
         "heading": "Care by fabric",
         "heading_size": "h4",
