@@ -78,6 +78,7 @@
         "show_ratings": false,
         "show_filters": false,
         "card_link_label": "Fabric and care",
+        "color_scheme": "white",
         "padding_top": 0,
         "padding_bottom": 80
       }
