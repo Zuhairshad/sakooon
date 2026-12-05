@@ -31,6 +31,7 @@
       <legend class="facets__legend">{{ 'products.facets.sort_by_label' | t | remove: ':' }}</legend>
       <div class="facets__options facets__options--grid">
         {%- for option in results.sort_options -%}
+          {%- if settings.catalogue_mode and option.value contains 'price' -%}{%- continue -%}{%- endif -%}
           <label class="facets__option facets__option--radio">
             <input type="radio" name="sort_by" value="{{ option.value | escape }}"{% if option.value == sort_by %} checked{% endif %}>
             <span>{{ option.name | escape }}</span>
@@ -58,6 +59,7 @@
         endif
       endif
     -%}
+    {%- if settings.catalogue_mode and filter.type == 'price_range' -%}{%- continue -%}{%- endif -%}
     {%- if live_values <= 1 or result_count <= 1 -%}{%- if group_active == 0 -%}{%- continue -%}{%- endif -%}{%- endif -%}
     {%- assign group_id = form_id | append: '-' | append: forloop.index -%}
     {%- case filter.type -%}

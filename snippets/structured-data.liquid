@@ -48,7 +48,8 @@
     "description": {{ product.description | strip_html | truncate: 500 | json }},
     {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
     {%- if current_variant.barcode.size == 12 or current_variant.barcode.size == 13 -%}"gtin{{ current_variant.barcode.size }}": {{ current_variant.barcode | json }},{%- endif -%}
-    "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+    "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} }
+    {%- unless settings.catalogue_mode -%},
     "offers": [
       {%- for variant in product.variants -%}
       {
@@ -62,6 +63,7 @@
       }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]
+    {%- endunless %}
   }
   </script>
 {%- endif -%}

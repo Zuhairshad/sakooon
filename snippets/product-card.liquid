@@ -67,7 +67,7 @@
         assign compare = product.compare_at_price
         assign current = product.price
       endif
-      if compare > 0
+      if compare > 0 and settings.catalogue_mode == false
         assign percent = compare | minus: current | times: 100 | divided_by: compare | floor
         if percent > 0
           assign badge = 'products.product.badge_percent_off' | t: percent: percent
@@ -114,7 +114,7 @@
     <div class="product-card__info">
       <div class="product-card__text">
         <{{ heading_tag }} class="product-card__title">{{ 'onboarding.product_title' | t }}</{{ heading_tag }}>
-        <div class="price product-card__price"><span class="price__current">{{ 1999 | money_without_trailing_zeros }}</span></div>
+        {%- unless settings.catalogue_mode -%}<div class="price product-card__price"><span class="price__current">{{ 1999 | money_without_trailing_zeros }}</span></div>{%- endunless -%}
       </div>
     </div>
   </div>

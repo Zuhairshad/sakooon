@@ -40,14 +40,14 @@
                   assign badge = ''
                   if current.available == false
                     assign badge = 'products.product.sold_out' | t
-                  elsif current.compare_at_price > current.price
+                  elsif current.compare_at_price > current.price and settings.catalogue_mode == false
                     assign percent = current.compare_at_price | minus: current.price | times: 100 | divided_by: current.compare_at_price | floor
                     assign badge = 'products.product.badge_percent_off' | t: percent: percent
                   elsif block.settings.text != blank
                     assign badge = block.settings.text
                   endif
                 -%}
-                {%- if badge != blank -%}<span class="product-card__badge main-product__tag{% if current.compare_at_price > current.price and current.available %} card__badge--sale{% endif %}">{{ badge }}</span>{%- endif -%}
+                {%- if badge != blank -%}<span class="product-card__badge main-product__tag{% if current.compare_at_price > current.price and current.available and settings.catalogue_mode == false %} card__badge--sale{% endif %}">{{ badge }}</span>{%- endif -%}
               </div>
 
             {%- when 'title' -%}
@@ -135,7 +135,7 @@
     </div>
   </div>
 
-  {%- if section.settings.enable_sticky_bar and has_buy_buttons -%}
+  {%- if section.settings.enable_sticky_bar and has_buy_buttons and settings.catalogue_mode == false -%}
     <sticky-buy-bar class="sticky-bar color-scheme-{{ section.settings.color_scheme }}" data-form-id="{{ form_id }}" data-pdp-update="sticky" hidden>
       <div class="sticky-bar__inner page-width page-width--full">
         <div class="sticky-bar__media media" style="--aspect: 3/4">

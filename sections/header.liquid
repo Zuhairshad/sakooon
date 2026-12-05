@@ -105,11 +105,13 @@
           </a>
         {%- endif -%}
         {%- comment -%} Name comes from the content ("Cart, items: 2", or "Cart" when empty), so it includes the visible count and follows global.js updates. {%- endcomment -%}
+        {%- unless settings.catalogue_mode -%}
         <a class="header__icon header__cart" href="{{ routes.cart_url }}" data-drawer-open="cart-drawer">
           {%- render 'icon', icon: 'bag', size: 20 -%}
           <span class="visually-hidden">{{ 'storefront.header.cart' | t }}</span><span class="visually-hidden header__cart-items-label">{{ 'storefront.header.cart_items' | t }}</span>
           <span class="header__cart-count" data-cart-count{% if cart.item_count == 0 %} data-empty{% endif %}>{{ cart.item_count }}</span>
         </a>
+        {%- endunless -%}
         <button type="button" class="header__icon header__menu-toggle hide-desktop" data-drawer-open="mobile-nav" aria-controls="mobile-nav" aria-expanded="false" aria-label="{{ 'general.accessibility.open_menu' | t }}">
           {%- render 'icon', icon: 'menu', size: 22 -%}
         </button>

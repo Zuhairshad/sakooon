@@ -147,9 +147,11 @@
                       </span>
                       <span class="fabric-discovery__product-text">
                         <span class="fabric-discovery__product-title">{{ product.title | escape }}</span>
+                        {%- unless settings.catalogue_mode -%}
                         <span class="fabric-discovery__product-price">
                           {%- if product.price_varies -%}{%- assign from_price = product.price_min | money_without_trailing_zeros -%}{{ 'storefront.sections.price_from' | t: price: from_price }}{%- else -%}{{ product.price | money_without_trailing_zeros }}{%- endif -%}
                         </span>
+                        {%- endunless -%}
                       </span>
                     </a>
                   </li>

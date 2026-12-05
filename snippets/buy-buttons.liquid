@@ -16,6 +16,15 @@
     assign gift_card = true
   endif
 -%}
+{%- if settings.catalogue_mode -%}
+  {%- comment -%} Catalogue mode (theme setting): no ordering; one link to ask about the product instead. {%- endcomment -%}
+  {%- assign enquire_url = settings.catalogue_button_url | default: '/pages/contact' -%}
+  <div class="buy-buttons buy-buttons--enquire">
+    <div class="buy-buttons__actions">
+      <a class="button button--full buy-buttons__enquire" href="{{ enquire_url }}">{{ settings.catalogue_button_label | default: 'Enquire about this product' | escape }}</a>
+    </div>
+  </div>
+{%- else -%}
 <product-form class="buy-buttons" data-section-id="{{ section_id }}">
   {%- form 'product', product, id: form_id, class: 'buy-buttons__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
     <input type="hidden" name="id" value="{{ current.id }}" data-variant-id{% if current == blank %} disabled{% endif %}>
@@ -70,3 +79,4 @@
     <p class="buy-buttons__error form__message form__message--error" role="alert" data-form-error hidden></p>
   {%- endform -%}
 </product-form>
+{%- endif -%}

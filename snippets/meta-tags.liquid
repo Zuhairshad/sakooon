@@ -29,7 +29,7 @@
   <meta property="og:image:width" content="640">
   <meta property="og:image:height" content="559">
 {%- endif -%}
-{%- if request.page_type == 'product' -%}
+{%- if request.page_type == 'product' and settings.catalogue_mode == false -%}
   <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}

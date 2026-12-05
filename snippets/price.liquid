@@ -6,6 +6,8 @@
   Params: product | variant, show_compare_at (default true), price_class, use_range (default true: "min – max"; false: "From min").
   Sale state is derived only from compare_at_price > price. Nothing is computed or simulated.
 {%- endcomment -%}
+{%- comment -%} Catalogue mode (theme setting): no prices anywhere a product shows. {%- endcomment -%}
+{%- unless settings.catalogue_mode -%}
 {%- liquid
   assign show_compare = true
   if show_compare_at == false
@@ -82,3 +84,4 @@
     {%- endif -%}
   </div>
 {%- endif -%}
+{%- endunless -%}

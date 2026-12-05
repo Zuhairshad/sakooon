@@ -132,3 +132,10 @@ User decision: the site sits on white so the white header lines up with every pa
 User facts: delivery across Pakistan in 5-7 days, Rs. 250 per order, cash on delivery only for now, returns and exchanges within 7 days with return delivery paid by the customer. These fill the FAQ, Delivery (/pages/shipping) and Returns (/pages/returns) pages. Assumed, to confirm with the user: items must be unused, unwashed and in original packaging; refund method confirmed case by case.
 The `fabric` metaobject definition now exists in the store (a subset of docs/reference/fabric-model.md: no ratings, thread count, origin or certifications, plus `image_crop` for collage packshots) with four entries written only from the product descriptions: cotton-satin, quilted-cotton, microfibre-fill, cotton-microfibre. They feed /pages/fabric-guide, the homepage fabric discovery and the care guide's Care by fabric section. Guide pages carry SEO titles and descriptions in the global.title_tag / description_tag page metafields.
 
+
+## 2026-12-05 D27: Catalogue mode (no prices, no ordering) before launch
+User decision: show the products without prices and without Add to cart for now; the Rs. 250 delivery charge stays on the
+Delivery and FAQ pages. Theme setting `catalogue_mode` (Theme settings > Catalogue mode, on in settings_data) hides the price
+snippet everywhere, sale percentage badges, price filter and price sorting, og:price and the JSON-LD offers, the header cart
+icon and the sticky bar, and swaps the PDP buy buttons for one "Enquire about this product" link (default /pages/contact).
+Variant pickers and colour photo switching are unaffected. Untick the setting to sell again; nothing else needs to change.

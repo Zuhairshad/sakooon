@@ -488,6 +488,33 @@
     ]
   },
   {
+    "name": "Catalogue mode",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Show the products without prices or ordering, for example before launch. Turn it off to sell again."
+      },
+      {
+        "type": "checkbox",
+        "id": "catalogue_mode",
+        "label": "Hide prices and Add to cart",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "catalogue_button_label",
+        "label": "Product page button label",
+        "default": "Enquire about this product"
+      },
+      {
+        "type": "url",
+        "id": "catalogue_button_url",
+        "label": "Product page button link",
+        "info": "Defaults to the contact page."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
