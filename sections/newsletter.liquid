@@ -20,7 +20,7 @@
         <input type="hidden" name="contact[tags]" value="newsletter">
         <div class="newsletter__field">
           <label class="visually-hidden" for="Newsletter-email-{{ section.id }}">{{ 'storefront.footer.newsletter_label' | t }}</label>
-          <input id="Newsletter-email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required
+          <input id="Newsletter-email-{{ section.id }}" type="email" name="contact[email]" maxlength="60" autocomplete="email" autocapitalize="off" spellcheck="false" required
             placeholder="{{ 'storefront.footer.newsletter_label' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="Newsletter-error-{{ section.id }}"{% endif %}>
           <button type="submit" class="button">{{ button_label | escape }}</button>
         </div>
