@@ -144,15 +144,34 @@
 
     {%- when 'specifications' -%}
       {%- assign default_heading = 'products.product.specifications' | t -%}
-      {%- capture rows -%}
-        {%- if mf.weight.value != blank -%}<div><dt>{{ 'products.product.specs.weight' | t }}</dt><dd>{{ mf.weight.value }}</dd></div>{%- endif -%}
-        {%- if mf.product_weight_gsm.value != blank -%}<div><dt>{{ 'products.product.specs.gsm' | t }}</dt><dd>{{ mf.product_weight_gsm.value }} gsm</dd></div>{%- endif -%}
-        {%- if variant.sku != blank -%}<div><dt>{{ 'products.product.specs.sku' | t }}</dt><dd>{{ variant.sku }}</dd></div>{%- endif -%}
-      {%- endcapture -%}
-      {%- if mf.benefits.value.size > 0 -%}
-        <ul class="product-accordion__list">{%- for b in mf.benefits.value -%}<li>{{ b }}</li>{%- endfor -%}</ul>
-      {%- endif -%}
-      {%- if rows != blank -%}<dl class="product-accordion__specs">{{ rows }}</dl>{%- endif -%}
+      {%- comment -%}
+        A "Specifications" heading in the description is already its own row (description_sections): this row then stays empty,
+        so the page never shows two Specifications rows. A SKU alone is not worth a row either; it only joins real spec rows.
+      {%- endcomment -%}
+      {%- liquid
+        assign description_specs = false
+        assign spec_chunks = product.description | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | split: '<h3'
+        for spec_chunk in spec_chunks offset: 1
+          assign spec_heading = spec_chunk | split: '</h3>' | first | prepend: '<h3' | append: '</h3>' | strip_html | strip | downcase
+          if spec_heading contains 'specification'
+            assign description_specs = true
+            break
+          endif
+        endfor
+      -%}
+      {%- unless description_specs -%}
+        {%- capture rows -%}
+          {%- if mf.weight.value != blank -%}<div><dt>{{ 'products.product.specs.weight' | t }}</dt><dd>{{ mf.weight.value }}</dd></div>{%- endif -%}
+          {%- if mf.product_weight_gsm.value != blank -%}<div><dt>{{ 'products.product.specs.gsm' | t }}</dt><dd>{{ mf.product_weight_gsm.value }} gsm</dd></div>{%- endif -%}
+        {%- endcapture -%}
+        {%- if rows != blank and variant.sku != blank -%}
+          {%- capture rows -%}{{ rows }}<div><dt>{{ 'products.product.specs.sku' | t }}</dt><dd>{{ variant.sku }}</dd></div>{%- endcapture -%}
+        {%- endif -%}
+        {%- if mf.benefits.value.size > 0 -%}
+          <ul class="product-accordion__list">{%- for b in mf.benefits.value -%}<li>{{ b }}</li>{%- endfor -%}</ul>
+        {%- endif -%}
+        {%- if rows != blank -%}<dl class="product-accordion__specs">{{ rows }}</dl>{%- endif -%}
+      {%- endunless -%}
 
     {%- when 'whats_included' -%}
       {%- assign default_heading = 'products.product.whats_included' | t -%}
