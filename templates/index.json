@@ -366,6 +366,13 @@
             "all_products": true
           }
         },
+        "tab-bundles": {
+          "type": "tab",
+          "settings": {
+            "label": "Bundles",
+            "collection": "bundles"
+          }
+        },
         "tab-sheets": {
           "type": "tab",
           "settings": {
@@ -390,6 +397,7 @@
       },
       "block_order": [
         "tab-all",
+        "tab-bundles",
         "tab-sheets",
         "tab-covers",
         "tab-bedcovers"
