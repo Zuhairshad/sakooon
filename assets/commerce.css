@@ -335,7 +335,8 @@ predictive-search.is-loading .search-drawer__body { opacity: .6; }
 /* Zoom dialog */
 .product-zoom .dialog { padding: 0; place-items: stretch; background: var(--color-background); }
 .product-zoom__panel { width: 100%; max-width: none; max-height: 100dvh; height: 100dvh; padding: 0; overflow-y: auto; }
-.product-zoom__close { position: fixed; top: var(--space-4); right: var(--space-4); z-index: 1; background: var(--color-background); border-radius: 50%; }
+.product-zoom__close { position: fixed; top: var(--space-4); right: var(--space-4); z-index: 1; display: grid; place-items: center; background: var(--color-background); border-radius: 50%; box-shadow: 0 1px 6px rgba(0, 0, 0, .16); }
+.product-zoom__close svg { display: block; }
 .product-zoom__list { display: grid; gap: var(--space-1); }
 .product-zoom__item .image { width: 100%; height: auto; }
 
