@@ -98,6 +98,7 @@
     "card_text_align": "left",
     "swatch_option_names": "Color, Colour, Design, Pattern",
     "catalogue_mode": false,
+    "show_account_links": false,
     "catalogue_button_label": "Enquire about this product",
     "cart_type": "drawer",
     "cart_show_note": false,

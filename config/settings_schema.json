@@ -515,6 +515,21 @@
     ]
   },
   {
+    "name": "Customer accounts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shopify's sign-in uses Shop, which is not available in Pakistan. Keep this off to hide the account icon and sign-in links even when customer accounts are on in Settings > Customer accounts."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_account_links",
+        "label": "Show account and sign-in links",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.cart.name",
     "settings": [
       {

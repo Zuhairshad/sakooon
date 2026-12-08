@@ -99,7 +99,7 @@
         <a class="header__icon" href="{{ routes.search_url }}" data-drawer-open="search-drawer" aria-label="{{ 'general.search.search' | t }}">
           {%- render 'icon', icon: 'search', size: 20 -%}
         </a>
-        {%- if shop.customer_accounts_enabled -%}
+        {%- if shop.customer_accounts_enabled and settings.show_account_links -%}
           <a class="header__icon hide-mobile" href="{{ routes.account_url }}" aria-label="{{ 'customer.account_fallback' | t }}">
             {%- render 'icon', icon: 'account', size: 20 -%}
           </a>

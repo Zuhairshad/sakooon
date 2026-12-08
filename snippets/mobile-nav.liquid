@@ -93,7 +93,7 @@
           {%- endfor -%}
         </ul>
       </nav>
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if shop.customer_accounts_enabled and settings.show_account_links -%}
         <div class="mobile-nav__utilities">
           <a class="mobile-nav__utility" href="{{ routes.account_url }}">
             {%- render 'icon', icon: 'account', size: 20 -%}

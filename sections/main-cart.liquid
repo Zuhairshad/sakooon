@@ -88,7 +88,7 @@
         <div class="main-cart__empty">
           <p class="main-cart__empty-text">{{ 'sections.cart.empty' | t }}</p>
           <a href="{{ section.settings.continue_link | default: routes.all_products_collection_url }}" class="button">{{ 'sections.cart.continue_shopping' | t }}</a>
-          {%- if shop.customer_accounts_enabled and customer == nil -%}
+          {%- if shop.customer_accounts_enabled and settings.show_account_links and customer == nil -%}
             <p class="main-cart__login">{{ 'sections.cart.login.title' | t }} {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}</p>
           {%- endif -%}
         </div>
