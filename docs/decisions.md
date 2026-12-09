@@ -139,3 +139,10 @@ Delivery and FAQ pages. Theme setting `catalogue_mode` (Theme settings > Catalog
 snippet everywhere, sale percentage badges, price filter and price sorting, og:price and the JSON-LD offers, the header cart
 icon and the sticky bar, and swaps the PDP buy buttons for one "Enquire about this product" link (default /pages/contact).
 Variant pickers and colour photo switching are unaffected. Untick the setting to sell again; nothing else needs to change.
+
+## 2026-12-09 D28: Brand colour changed from green to navy #1A2B47
+User decision: replace Sakooon green everywhere with navy #1A2B47. Accent and buttons on every light scheme, the `ink`
+scheme background (gradient #24385C to #1A2B47, border #34466A, muted text #B8C1D1), the `sage` scheme tints (now pale blue
+#E3E8EF, border #C8D0DC, muted #545E70; the id stays `sage` because sections reference it), the success message default,
+and the bundled logo and favicon artwork (recoloured in place, light versions unchanged). Text #1A2420 and product colour
+swatches are unchanged.
