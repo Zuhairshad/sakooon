@@ -35,7 +35,7 @@
         "buttons"
       ],
       "settings": {
-        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.jpg",
+        "image": "shopify://shop_images/sakooon-navy-bedroom-hero.jpg",
         "height": "screen",
         "content_position": "bottom-left",
         "content_width": 640,
@@ -306,7 +306,7 @@
         "heading": "Bedding that keeps things simple",
         "heading_size": "h1",
         "text": "",
-        "image": "shopify://shop_images/sakooon-white-bedding-bedroom.jpg",
+        "image": "shopify://shop_images/sakooon-navy-bedroom-hero.jpg",
         "media_position": "left",
         "columns": 3,
         "image_ratio": "4/5",
