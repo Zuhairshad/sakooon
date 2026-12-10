@@ -154,3 +154,8 @@ stacked logo. The bottom wordmark uses the light artwork on ink. Footer and rich
 (`color_scheme.id`), because the setting arrives as a scheme object and the old `== 'ink'` check never matched.
 Update 2026-12-10: the footer logo block now defaults to the gold Sakooon Homes logo (`assets/sakooon-homes-logo-gold.webp`,
 from the supplied PNG with its bronze lifted to a lighter gold so it reads on navy). The emblem and stacked logo stay as options.
+
+## 2026-12-10 D30: Link previews and favicon use the new gold logo
+Shared links (WhatsApp, Facebook, etc.) without a page image now fall back to `assets/sakooon-share.jpg`, a 1200x630 navy card
+with the lighter gold Sakooon Homes logo, instead of the old calligraphy stacked logo. The bundled favicons (32, 180, 512) are
+now the gold S emblem on a navy tile. Product and article pages still share their own image.
