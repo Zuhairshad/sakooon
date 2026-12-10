@@ -109,6 +109,22 @@
             "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
             "label": ""
           }
+        },
+        "category-6": {
+          "type": "category",
+          "settings": {
+            "collection": "mattress-protectors-toppers",
+            "image": "shopify://shop_images/mattress-topper-on-bed.webp",
+            "label": "Protectors & Toppers"
+          }
+        },
+        "category-7": {
+          "type": "category",
+          "settings": {
+            "collection": "towels",
+            "image": "shopify://shop_images/white-towel-hanging.webp",
+            "label": ""
+          }
         }
       },
       "block_order": [
@@ -116,14 +132,16 @@
         "category-2",
         "category-3",
         "category-4",
-        "category-5"
+        "category-5",
+        "category-6",
+        "category-7"
       ],
       "settings": {
         "heading": "Shop by category",
         "heading_size": "h3",
         "heading_tag": "h2",
         "link_label": "",
-        "columns_desktop": 5,
+        "columns_desktop": 7,
         "image_ratio": "portrait",
         "label_style": "chip",
         "mobile_layout": "scroll",
