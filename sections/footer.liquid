@@ -8,7 +8,8 @@
   assign pt = section.settings.padding_top
   assign pb = section.settings.padding_bottom
   assign logo_tone = 'dark'
-  if section.settings.color_scheme == 'ink'
+  assign scheme_id = section.settings.color_scheme.id | default: section.settings.color_scheme
+  if scheme_id == 'ink'
     assign logo_tone = 'light'
   endif
 -%}
@@ -122,7 +123,11 @@
 
               {%- when 'logo' -%}
                 <a class="footer__brand" href="{{ routes.root_url }}">
-                  {%- render 'brand-logo', variant: 'stacked', tone: logo_tone, width: 176, class: 'footer__brand-logo' -%}
+                  {%- if block.settings.artwork == 'emblem' -%}
+                    <img class="footer__emblem" src="{{ 'sakooon-emblem-gold.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="480" height="342" loading="lazy">
+                  {%- else -%}
+                    {%- render 'brand-logo', variant: 'stacked', tone: logo_tone, width: 176, class: 'footer__brand-logo' -%}
+                  {%- endif -%}
                 </a>
                 {%- if block.settings.text != blank -%}<div class="footer__text footer__text--muted rte">{{ block.settings.text }}</div>{%- endif -%}
 
@@ -248,7 +253,8 @@
     {
       "type": "logo", "name": "Logo", "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "Shows the stacked Sakooon logo with its tagline, or the logo from Theme settings when one is uploaded." },
+        { "type": "paragraph", "content": "Shows the gold S emblem, or the stacked Sakooon logo with its tagline (the logo from Theme settings replaces it when one is uploaded)." },
+        { "type": "select", "id": "artwork", "label": "Artwork", "default": "emblem", "options": [ { "value": "emblem", "label": "Gold S emblem" }, { "value": "stacked", "label": "Stacked logo" } ] },
         { "type": "richtext", "id": "text", "label": "Text" },
         { "type": "select", "id": "width", "label": "Width", "default": "narrow", "options": [ { "value": "wide", "label": "Wide" }, { "value": "narrow", "label": "Narrow" } ] }
       ]

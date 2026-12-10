@@ -146,3 +146,9 @@ scheme background (gradient #24385C to #1A2B47, border #34466A, muted text #B8C1
 #E3E8EF, border #C8D0DC, muted #545E70; the id stays `sage` because sections reference it), the success message default,
 and the bundled logo and favicon artwork (recoloured in place, light versions unchanged). Text #1A2420 and product colour
 swatches are unchanged.
+
+## 2026-12-09 D29: Navy footer with the gold S emblem
+User decision: the footer uses the `ink` scheme (navy) and its logo block shows the gold S emblem
+(`assets/sakooon-emblem-gold.webp`, cut from the supplied PNG). The logo block's new Artwork setting switches back to the
+stacked logo. The bottom wordmark uses the light artwork on ink. Footer and rich-text now read the scheme id
+(`color_scheme.id`), because the setting arrives as a scheme object and the old `== 'ink'` check never matched.

@@ -9,7 +9,8 @@
 {%- if s.layout == 'statement' -%}
   {%- liquid
     assign mark_tone = 'dark'
-    if s.color_scheme == 'ink'
+    assign scheme_id = s.color_scheme.id | default: s.color_scheme
+    if scheme_id == 'ink'
       assign mark_tone = 'light'
     endif
     comment
