@@ -203,6 +203,7 @@ a.footer__link:hover, .footer__link[aria-current="page"] { color: var(--color-fo
 .footer__brand { display: inline-block; color: inherit; }
 .footer__brand-logo { width: 176px; max-width: 100%; height: auto; }
 .footer__emblem { display: block; width: 132px; max-width: 100%; height: auto; }
+.footer__homes-logo { display: block; width: 200px; max-width: 100%; height: auto; }
 .footer__brand + .footer__text { margin-top: var(--space-4); }
 .footer__contact-link { display: inline-flex; align-items: center; gap: var(--space-2); }
 .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }

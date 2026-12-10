@@ -152,3 +152,5 @@ User decision: the footer uses the `ink` scheme (navy) and its logo block shows 
 (`assets/sakooon-emblem-gold.webp`, cut from the supplied PNG). The logo block's new Artwork setting switches back to the
 stacked logo. The bottom wordmark uses the light artwork on ink. Footer and rich-text now read the scheme id
 (`color_scheme.id`), because the setting arrives as a scheme object and the old `== 'ink'` check never matched.
+Update 2026-12-10: the footer logo block now defaults to the gold Sakooon Homes logo (`assets/sakooon-homes-logo-gold.webp`,
+from the supplied PNG with its bronze lifted to a lighter gold so it reads on navy). The emblem and stacked logo stay as options.

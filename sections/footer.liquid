@@ -123,7 +123,9 @@
 
               {%- when 'logo' -%}
                 <a class="footer__brand" href="{{ routes.root_url }}">
-                  {%- if block.settings.artwork == 'emblem' -%}
+                  {%- if block.settings.artwork == 'homes' -%}
+                    <img class="footer__homes-logo" src="{{ 'sakooon-homes-logo-gold.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="600" height="358" loading="lazy">
+                  {%- elsif block.settings.artwork == 'emblem' -%}
                     <img class="footer__emblem" src="{{ 'sakooon-emblem-gold.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="480" height="342" loading="lazy">
                   {%- else -%}
                     {%- render 'brand-logo', variant: 'stacked', tone: logo_tone, width: 176, class: 'footer__brand-logo' -%}
@@ -253,8 +255,8 @@
     {
       "type": "logo", "name": "Logo", "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "Shows the gold S emblem, or the stacked Sakooon logo with its tagline (the logo from Theme settings replaces it when one is uploaded)." },
-        { "type": "select", "id": "artwork", "label": "Artwork", "default": "emblem", "options": [ { "value": "emblem", "label": "Gold S emblem" }, { "value": "stacked", "label": "Stacked logo" } ] },
+        { "type": "paragraph", "content": "Shows the gold Sakooon Homes logo, the gold S emblem, or the stacked calligraphy logo with its tagline (the logo from Theme settings replaces the stacked logo when one is uploaded)." },
+        { "type": "select", "id": "artwork", "label": "Artwork", "default": "homes", "options": [ { "value": "homes", "label": "Gold Sakooon Homes logo" }, { "value": "emblem", "label": "Gold S emblem" }, { "value": "stacked", "label": "Stacked logo" } ] },
         { "type": "richtext", "id": "text", "label": "Text" },
         { "type": "select", "id": "width", "label": "Width", "default": "narrow", "options": [ { "value": "wide", "label": "Wide" }, { "value": "narrow", "label": "Narrow" } ] }
       ]
