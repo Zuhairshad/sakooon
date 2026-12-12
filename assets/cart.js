@@ -1,6 +1,6 @@
 /* cart.js: owned by shad-d8 (commerce). Loaded deferred from layout/theme.liquid.
    Cart AJAX API + Section Rendering for the cart drawer and cart page.
-   Public: theme.cart.add(formOrItems, opts), theme.cart.change(line, quantity), theme.cart.updateNote(note), theme.cart.refresh(), theme.cart.open()
+   Public: theme.cart.add(formOrItems, opts), theme.cart.change(key, quantity), theme.cart.updateNote(note), theme.cart.refresh(), theme.cart.open()
    Elements: <cart-items> (wraps [data-cart-content] of a cart section), <quantity-input>, <cart-recommendations>.
    Events: publishes `cart:updated` { cart, source, open?, sections? } after every successful change, `cart:error` { message }.
    Listens: `cart:updated` from other sources (re-render, open drawer when open: true), `cart:open-request`. */
@@ -73,9 +73,9 @@
       theme.pubsub.publish('cart:updated', { cart, source, open, sections: added.sections || null });
       return cart;
     },
-    /** Change a line (1-based index) to `quantity` (0 removes). Resolves with the cart. */
-    async change(line, quantity, { source = 'cart-items' } = {}) {
-      const data = await postJSON(`${routes().cartChange || '/cart/change'}.js`, { line, quantity, sections: cartSectionIds(), sections_url: window.location.pathname });
+    /** Change a line, by its line item key, to `quantity` (0 removes). Keys stay valid while other lines are removed; indexes shift. Resolves with the cart. */
+    async change(key, quantity, { source = 'cart-items' } = {}) {
+      const data = await postJSON(`${routes().cartChange || '/cart/change'}.js`, { id: key, quantity, sections: cartSectionIds(), sections_url: window.location.pathname });
       const { sections, ...cart } = data;
       await renderCartSections(sections);
       theme.pubsub.publish('cart:updated', { cart, source });
@@ -110,7 +110,10 @@
     connectedCallback() {
       this._onChange = this._onChange.bind(this);
       this._onClick = this._onClick.bind(this);
-      this._debounced = theme.debounce((input) => this._updateLine(input), 350);
+      // One debounce per line key, so quick edits on two different lines are both sent.
+      this._lineDebounces = new Map();
+      // Changes made while a request is in flight, latest quantity per key, run in order afterwards.
+      this._pending = new Map();
       this._noteDebounced = theme.debounce((note) => theme.cart.updateNote(note).catch((e) => this._error(e.message)), 500);
       this.addEventListener('change', this._onChange);
       this.addEventListener('click', this._onClick);
@@ -120,7 +123,7 @@
       this.removeEventListener('click', this._onClick);
     }
     _onChange(e) {
-      if (e.target.matches('.quantity__input[data-line]')) this._debounced(e.target);
+      if (e.target.matches('.quantity__input[data-line]')) this._debounceLine(e.target);
       else if (e.target.matches('[data-cart-note]')) this._noteDebounced(e.target.value);
     }
     _onClick(e) {
@@ -128,44 +131,56 @@
       if (!remove) return;
       e.preventDefault();
       const line = remove.closest('[data-line-item]');
-      this._setLine(Number(line.dataset.index), 0, line);
+      this._setLine(line.dataset.key, 0);
     }
-    _updateLine(input) {
+    _debounceLine(input) {
+      const line = input.closest('[data-line-item]');
+      if (!line) return;
+      const key = line.dataset.key;
+      if (!this._lineDebounces.has(key)) this._lineDebounces.set(key, theme.debounce((el) => this._updateLine(key, el), 350));
+      this._lineDebounces.get(key)(input);
+    }
+    _updateLine(key, input) {
       const value = Math.max(0, parseInt(input.value, 10) || 0);
-      this._setLine(Number(input.dataset.line), value, input.closest('[data-line-item]'));
+      this._setLine(key, value);
     }
-    async _setLine(index, quantity, lineEl) {
-      // One request at a time; the latest change made meanwhile runs next.
-      if (this._busy) { this._pending = [index, quantity]; return; }
+    _lineEl(key) { return this.querySelector(`[data-line-item][data-key="${CSS.escape(key)}"]`); }
+    async _setLine(key, quantity) {
+      // One request at a time; changes made meanwhile are queued per line key (latest quantity wins) and run next.
+      if (this._busy) { this._pending.delete(key); this._pending.set(key, quantity); return; }
+      const lineEl = this._lineEl(key);
       this._busy = true;
       this.setAttribute('aria-busy', 'true');
       lineEl && lineEl.classList.add('is-loading');
       this._error('');
       try {
-        const cart = await theme.cart.change(index, quantity);
+        const cart = await theme.cart.change(key, quantity);
         // Shopify caps quantity at inventory and reports it only through the returned quantity.
-        const updated = cart.items[index - 1];
-        if (quantity > 0 && updated && updated.key === (lineEl && lineEl.dataset.key) && updated.quantity < quantity) {
+        const updated = cart.items.find((item) => item.key === key);
+        if (quantity > 0 && updated && updated.quantity < quantity) {
           const msg = (strings().quantityError || '').replace('[quantity]', updated.quantity);
-          this._lineError(index, msg);
+          this._lineError(key, msg);
         }
       } catch (e) {
-        lineEl && lineEl.classList.remove('is-loading');
-        this._lineError(index, e.message) || this._error(e.message);
+        const current = this._lineEl(key);
+        current && current.classList.remove('is-loading');
+        this._lineError(key, e.message) || this._error(e.message);
         theme.pubsub.publish('cart:error', { message: e.message });
         // Restore the server's quantity in the input after a failed change.
         theme.cart.refresh().catch(() => {});
       } finally {
         this._busy = false;
         this.removeAttribute('aria-busy');
-        if (this._pending) {
-          const [i, q] = this._pending; this._pending = null;
-          this._setLine(i, q, this.querySelector(`[data-line-item][data-index="${i}"]`));
+        if (this._pending.size) {
+          const [k, q] = this._pending.entries().next().value;
+          this._pending.delete(k);
+          this._setLine(k, q);
         }
       }
     }
-    _lineError(index, message) {
-      const el = this.querySelector(`[data-line-item][data-index="${index}"] [data-line-error]`);
+    _lineError(key, message) {
+      const line = this._lineEl(key);
+      const el = line && line.querySelector('[data-line-error]');
       if (!el || !message) return false;
       el.textContent = message; el.hidden = false;
       return true;

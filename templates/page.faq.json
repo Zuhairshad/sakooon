@@ -51,14 +51,14 @@
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": "<p>We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
+            "answer": "<p>All orders are cash on delivery (COD). You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "Can I order by WhatsApp or phone?",
-            "answer": "<p>Please place your order on our website, where you can see every size, colour and price. If you need help with an order, write to us through our <a href=\"/pages/contact\">contact page</a>.</p>"
+            "answer": "<p>Please place your order on our website, where you can see every size, colour and price. If you need help with an order, WhatsApp us on <a href=\"https://wa.me/923202222715\">0320 2222715</a> or write to us through our <a href=\"/pages/contact\">contact page</a>.</p>"
           }
         },
         "group_2": {
@@ -79,21 +79,21 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Delivery takes 5 to 7 days from the day your order is confirmed.</p>"
+            "answer": "<p>We dispatch orders within 1 to 2 working days. Delivery takes 5 to 7 working days from the day your order is confirmed. Working days are Monday to Saturday, not counting public holidays.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "How much does delivery cost?",
-            "answer": "<p>Delivery costs Rs. 250 per order, added at checkout.</p>"
+            "answer": "<p>Delivery is a flat Rs. 250 per order, added at checkout.</p>"
           }
         },
         "q_2_4": {
           "type": "question",
           "settings": {
             "question": "Do you offer cash on delivery?",
-            "answer": "<p>Yes. We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
+            "answer": "<p>Yes. All orders are cash on delivery (COD). You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "group_3": {
@@ -114,7 +114,7 @@
           "type": "question",
           "settings": {
             "question": "Are the bed sheets fitted sheets?",
-            "answer": "<p>The Yarn-Dyed Cotton Satin Bed Sheet Set has a flat sheet that you tuck in around the mattress. Each product page lists exactly what comes in the set.</p>"
+            "answer": "<p>Some are. Our fitted sheet sets have fully elasticated edges that grip the mattress. Our other bed sheet sets, including the printed and cotton satin bed sheet sets and the Yarn-Dyed Cotton Satin Bed Sheet Set, come with a flat sheet that you tuck in around the mattress. Each product page lists exactly what comes in the set.</p>"
           }
         },
         "q_3_3": {
@@ -136,13 +136,6 @@
           "settings": {
             "question": "What does yarn-dyed mean?",
             "answer": "<p>The cotton threads are dyed before the fabric is woven. This helps the colour stay rich and last longer.</p>"
-          }
-        },
-        "q_3_6": {
-          "type": "question",
-          "settings": {
-            "question": "What is ultrasonic quilting?",
-            "answer": "<p>Instead of thread, the layers are joined with ultrasonic heat to create a raised pattern. That means no stitches to break and no loose threads.</p>"
           }
         },
         "group_4": {
@@ -170,14 +163,14 @@
           "type": "question",
           "settings": {
             "question": "Can I exchange an item?",
-            "answer": "<p>You can return or exchange an item within 7 days of receiving it. The cost of sending an item back is paid by the customer.</p>"
+            "answer": "<p>Yes, within 7 days of delivery, if the item is unused, unwashed, with its tags and in its original packaging. You pay the cost of sending it back, and Rs. 250 for delivery of the replacement.</p>"
           }
         },
         "q_5_2": {
           "type": "question",
           "settings": {
             "question": "Can I return an item for a refund?",
-            "answer": "<p>You can return or exchange an item within 7 days of receiving it. Please send items back unused, unwashed and in their original packaging, so they can be checked and accepted. The cost of sending an item back is paid by the customer.</p>"
+            "answer": "<p>Yes, within 7 days of delivery. Items must come back unused, unwashed, with tags and in their original packaging, and for a change of mind you pay the cost of sending them back. For hygiene reasons, pillows, toppers, mattress protectors and towels cannot be returned once opened, unless they are damaged, defective or not the item you ordered. Refunds for cash on delivery orders are paid by bank transfer. Our <a href=\"/pages/returns\">returns page</a> has the full details.</p>"
           }
         },
         "q_5_3": {
@@ -204,7 +197,6 @@
         "q_3_3",
         "q_3_4",
         "q_3_5",
-        "q_3_6",
         "group_4",
         "q_4_1",
         "group_5",

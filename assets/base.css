@@ -32,7 +32,7 @@
   --icon-sm: 16px; --icon: 20px; --icon-lg: 24px;
   --duration-fast: 150ms; --duration: 250ms; --duration-slow: 400ms; --ease: cubic-bezier(.2, .6, .2, 1);
   --z-sticky: 10; --z-dropdown: 20; --z-overlay: 30; --z-drawer: 40; --z-modal: 50; --z-toast: 60;
-  --focus-ring: 2px solid var(--color-accent);
+  --focus-ring: 2px solid var(--color-accent); /* fallback; each colour scheme sets its own (snippets/css-variables.liquid) */
   --focus-offset: 2px;
   --touch-target: 44px;
 }
@@ -207,6 +207,10 @@ select { padding-inline-end: var(--space-10); background-image: url("data:image/
 .field__input:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .field--underline .field__input, .template-password .field--underline input { border-width: 0 0 var(--border-width); padding-inline: 0; border-radius: 0; }
 .field__hint { font-size: var(--text-xs); color: var(--color-foreground-muted); }
+/* iOS Safari zooms the page into any focused field under 16px (body size is 14px). !important beats the per-component sizes. */
+@media (max-width: 767.98px), (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="image"], [type="hidden"]), select, textarea { font-size: 16px !important; }
+}
 .field__error, .form__message--error, .errors { color: var(--color-error); font-size: var(--text-sm); }
 .form__message { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-sm); }
 .form__message--success { color: var(--color-success); }

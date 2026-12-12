@@ -6,12 +6,12 @@
       "type": "footer",
       "blocks": {
         "logo": { "type": "logo", "settings": { "artwork": "homes", "width": "narrow" } },
-        "newsletter": { "type": "newsletter", "settings": { "heading": "Stay in touch", "text": "<p>New colours, care tips and the odd quiet note.</p>", "disclaimer": "<p>You can unsubscribe at any time.</p>", "width": "wide" } },
+        "newsletter": { "type": "newsletter", "settings": { "heading": "Stay in touch", "text": "<p>New colours, care tips and the odd quiet note.</p>", "disclaimer": "<p>You can unsubscribe at any time.</p>", "width": "narrow" } },
         "menu-shop": { "type": "link_list", "settings": { "heading": "Shop", "menu": "footer-shop", "width": "narrow" } },
         "menu-help": { "type": "link_list", "settings": { "heading": "Help", "menu": "footer-help", "width": "narrow" } },
         "menu-guides": { "type": "link_list", "settings": { "heading": "Guides", "menu": "footer-guides", "width": "narrow" } },
         "menu-company": { "type": "link_list", "settings": { "heading": "Sakooon", "menu": "footer-company", "width": "narrow" } },
-        "contact": { "type": "contact", "settings": { "heading": "Contact", "email": "", "phone": "", "hours": "", "width": "narrow" } },
+        "contact": { "type": "contact", "settings": { "heading": "Contact", "email": "contact@sakooonhome.com", "phone": "", "hours": "", "width": "narrow" } },
         "social": { "type": "social", "settings": { "heading": "Follow", "width": "narrow" } }
       },
       "block_order": ["logo", "newsletter", "menu-shop", "menu-help", "menu-guides", "menu-company", "contact", "social"],

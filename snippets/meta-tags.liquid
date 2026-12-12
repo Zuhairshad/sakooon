@@ -11,7 +11,25 @@
     assign og_url = request.origin
   endif
   assign og_image = page_image | default: settings.share_image
+
+  comment
+    Keep thin or duplicate pages out of the index (links on them are still followed): internal search results,
+    the quiz and wishlist shells, and the blog while it has no articles.
+  endcomment
+  assign noindex = false
+  if request.page_type == 'search'
+    assign noindex = true
+  elsif request.page_type == 'page'
+    if page.handle == 'quiz' or page.handle == 'favorites'
+      assign noindex = true
+    endif
+  elsif request.page_type == 'blog' and blog.articles_count == 0
+    assign noindex = true
+  endif
 -%}
+{%- if noindex -%}
+  <meta name="robots" content="noindex,follow">
+{%- endif -%}
 <meta property="og:site_name" content="{{ shop.name }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
@@ -31,7 +49,8 @@
   <meta property="og:image:height" content="630">
 {%- endif -%}
 {%- if request.page_type == 'product' and settings.catalogue_mode == false -%}
-  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  {%- comment -%} A plain number (6999.0): money_without_currency adds thousands separators ("6,999.00"). {%- endcomment -%}
+  <meta property="og:price:amount" content="{{ product.price | divided_by: 100.0 }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}
 <meta name="twitter:card" content="summary_large_image">

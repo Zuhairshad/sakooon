@@ -1,9 +1,10 @@
 {%- comment -%}
   Rich text / promo band. Owner: shad-2d. Pattern: Parachute homepage section 1 (solid colour band, 800px measure,
   heading left + text right on desktop, stacked on mobile) or a centred text block.
-  Statement layout: a centred "title page" in a 960px column: calligraphy mark, heading, a dictionary-entry line between
+  Statement layout: a centred "title page" in a 960px column: brand logo, heading, a dictionary-entry line between
   two short hairlines, the paragraph and a text link. Depth comes from the colour scheme's background gradient (flat when
-  the scheme has none) and an optional oversized watermark of the mark. Light artwork on the ink scheme, dark elsewhere.
+  the scheme has none) and an optional oversized watermark of the logo. Gold Sakooon Homes logo on the ink scheme, navy
+  wordmark elsewhere (brand-logo variant 'brand'; the calligraphy mark is retired).
 {%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- if s.layout == 'statement' -%}
@@ -33,13 +34,13 @@
 <div class="section rich-text rich-text--statement color-scheme-{{ s.color_scheme }}" style="--section-pt: {{ s.padding_top }}px; --section-pb: {{ s.padding_bottom }}px; --statement-mark: {{ s.mark_size }}px;{% if scheme_gradient != blank %} background: {{ scheme_gradient }};{% endif %}">
   {%- if s.show_watermark -%}
     <div class="rich-text__watermark" aria-hidden="true">
-      {%- render 'brand-logo', variant: 'mark', tone: mark_tone, width: 1400, class: 'rich-text__watermark-img' -%}
+      {%- render 'brand-logo', variant: 'brand', tone: mark_tone, width: 1400, class: 'rich-text__watermark-img' -%}
     </div>
   {%- endif -%}
   <div class="page-width rich-text__statement">
     {%- if s.show_mark -%}
       <div class="rich-text__mark{{ reveal }}" aria-hidden="true">
-        {%- render 'brand-logo', variant: 'mark', tone: mark_tone, width: s.mark_size, class: 'rich-text__mark-img' -%}
+        {%- render 'brand-logo', variant: 'brand', tone: mark_tone, width: s.mark_size, class: 'rich-text__mark-img' -%}
       </div>
     {%- endif -%}
     {%- if s.heading != blank -%}<h2 class="rich-text__statement-title{{ reveal }}">{{ s.heading | escape }}</h2>{%- endif -%}
@@ -87,8 +88,8 @@
   "settings": [
     { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [ { "value": "split", "label": "Heading beside text" }, { "value": "center", "label": "Centred" }, { "value": "left", "label": "Left aligned" }, { "value": "statement", "label": "Statement with logo mark" }, { "value": "intro", "label": "Intro statement (large text, right side)" } ] },
     { "type": "header", "content": "Statement layout" },
-    { "type": "checkbox", "id": "show_mark", "label": "Show the Sakooon calligraphy mark", "default": true },
-    { "type": "range", "id": "mark_size", "label": "Mark width (desktop)", "min": 200, "max": 560, "step": 20, "unit": "px", "default": 440, "info": "Half this width on mobile." },
+    { "type": "checkbox", "id": "show_mark", "label": "Show the Sakooon logo", "default": true },
+    { "type": "range", "id": "mark_size", "label": "Logo width (desktop)", "min": 200, "max": 560, "step": 20, "unit": "px", "default": 440, "info": "Half this width on mobile." },
     { "type": "checkbox", "id": "show_watermark", "label": "Show the large watermark", "default": true },
     { "type": "text", "id": "dictionary_terms", "label": "Dictionary line: word and labels", "default": "su·koon · noun · Urdu", "info": "Separate parts with \" · \". Shown in small capitals." },
     { "type": "text", "id": "dictionary_meaning", "label": "Dictionary line: meaning", "default": "peace of mind; calm" },

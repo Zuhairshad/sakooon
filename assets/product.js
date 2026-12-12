@@ -10,6 +10,8 @@
   'use strict';
   const theme = (window.theme = window.theme || {});
   const sectionCache = new Map();
+  // Latest variant request per section: a slower, older response must not overwrite the shopper's last choice.
+  const latestRequest = new Map();
 
   /* ---------- <variant-picker> ---------- */
   class VariantPicker extends HTMLElement {
@@ -48,18 +50,23 @@
       const form = document.getElementById(this.dataset.formId);
       const idInput = form && form.querySelector('[data-variant-id]');
       if (idInput) idInput.value = variant.id;
+      const request = (latestRequest.get(sectionId) || 0) + 1;
+      latestRequest.set(sectionId, request);
+      const isLatest = () => latestRequest.get(sectionId) === request;
       setBusy(this.section, true);
       try {
-        await renderVariant({ section: this.section, sectionId, url: this.dataset.url, variant, previous, focusName: input.name, focusValue: input.value });
+        const applied = await renderVariant({ section: this.section, sectionId, url: this.dataset.url, variant, previous, focusName: input.name, focusValue: input.value, isLatest });
+        if (!applied) return;
         const url = new URL(window.location.href);
         url.searchParams.set('variant', variant.id);
         history.replaceState(history.state, '', url.toString());
         theme.pubsub.publish('variant:change', { sectionId, variant, product: { url: this.dataset.url } });
       } catch (e) {
+        if (!isLatest()) return;
         console.error('[product] variant render failed', e);
         window.location.href = `${this.dataset.url}?variant=${variant.id}`;
       } finally {
-        setBusy(document.querySelector(`[data-product-section="${sectionId}"]`), false);
+        if (isLatest()) setBusy(document.querySelector(`[data-product-section="${sectionId}"]`), false);
       }
     }
   }
@@ -101,7 +108,8 @@
     return true;
   }
 
-  async function renderVariant({ section, sectionId, url, variant, previous, focusName, focusValue }) {
+  /** Resolves false (and changes nothing) when a newer variant request started while this one was loading. */
+  async function renderVariant({ section, sectionId, url, variant, previous, focusName, focusValue, isLatest = () => true }) {
     const key = `${url}?variant=${variant.id}`;
     let doc = sectionCache.get(key);
     if (!doc) {
@@ -113,6 +121,7 @@
       doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       sectionCache.set(key, doc);
     }
+    if (!isLatest()) return false;
     const swapGallery = colourChanged(section, variant);
     // Remember open accordions so swapping them does not collapse what the shopper opened.
     const openPanels = new Set(Array.from(section.querySelectorAll('theme-disclosure[open] [aria-controls]')).map((t) => t.getAttribute('aria-controls')));
@@ -142,6 +151,7 @@
       const oldZoom = document.getElementById(zoomId); const newZoom = doc.getElementById(zoomId);
       if (oldZoom && newZoom) oldZoom.replaceWith(document.importNode(newZoom, true));
     }
+    return true;
   }
 
   /* ---------- <product-form> ---------- */

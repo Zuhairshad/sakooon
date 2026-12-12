@@ -25,6 +25,14 @@
             "text": "<p><a href=\"mailto:contact@sakooonhome.com\">contact@sakooonhome.com</a></p>"
           }
         },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "icon": "phone",
+            "heading": "WhatsApp",
+            "text": "<p><a href=\"https://wa.me/923202222715\">0320 2222715</a></p>"
+          }
+        },
         "c2": {
           "type": "column",
           "settings": {
@@ -38,10 +46,11 @@
       },
       "block_order": [
         "c1",
+        "c3",
         "c2"
       ],
       "settings": {
-        "columns": 2,
+        "columns": 3,
         "dividers": true,
         "padding_top": 0,
         "padding_bottom": 64

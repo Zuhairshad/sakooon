@@ -44,7 +44,7 @@
         "eyebrow": "Why sukoon",
         "heading": "That small, ordinary calm is what we design for.",
         "heading_size": "h1",
-        "text": "<p>Most of us know the feeling. The house goes quiet, the lights go down and a clean, soft bed is waiting. For a moment nothing else needs doing. It is what we want a bed to feel like at the end of the day.</p><p>Sakooon is a bedding brand designed in Pakistan, for the way people here live and sleep: long warm evenings, cool winter nights and homes that are rarely empty.</p>",
+        "text": "<p>Most of us know the feeling. The house goes quiet, the lights go down and a clean, soft bed is waiting. For a moment nothing else needs doing. It is what we want a bed to feel like at the end of the day.</p><p>Sakooon is a bedding brand for homes in Pakistan and the way people here live and sleep: long warm evenings, cool winter nights and homes that are rarely empty.</p>",
         "button_label": "",
         "button_link": "",
         "button_style": "tertiary",
@@ -62,9 +62,9 @@
         "image_ratio": "portrait",
         "vertical_align": "center",
         "eyebrow": "Our fabrics",
-        "heading": "Cotton, kept plain",
+        "heading": "Fabrics, kept plain",
         "heading_size": "h1",
-        "text": "<p>We work mostly in cotton, because it is soft against the skin and easy to live with. Our bed sheet sets come in cotton satin, smooth with a gentle sheen, and in quilted cotton with a raised pattern. For colder months there is a duvet filling, and pillows to go with it.</p><p>We keep our designs simple on purpose: clear colours, classic checks and stripes, and a few quiet prints. Things that are easy to match and easy to come back to.</p>",
+        "text": "<p>We choose fabrics that are soft against the skin and easy to live with. Our bed sheet sets come in cotton satin, smooth with a gentle sheen, and in soft microfibre, as flat sheets or fitted sheets. For colder months there is a duvet filling, and pillows to go with it.</p><p>We keep our designs simple on purpose: clear colours, classic checks and stripes, and a few quiet prints. Things that are easy to match and easy to come back to.</p>",
         "button_label": "Read about our fabrics",
         "button_link": "/pages/fabric-guide",
         "button_style": "tertiary",
@@ -100,7 +100,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-sheets",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.png",
+            "image": "shopify://shop_images/silver-lustre-cotton-satin-bedsheet-set-on-bed.webp",
             "label": ""
           }
         },

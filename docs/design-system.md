@@ -17,9 +17,10 @@ Workers use the tokens, never raw values, except for one-off geometry that a sec
 --color-background, --color-foreground, --color-foreground-muted, --color-border,
 --color-accent (interactive ink), --color-accent-contrast, --color-button-bg, --color-button-text,
 --color-button-border, --color-sale, --color-error, --color-success.
-Schemes (Phase 2, D17, derived from the logo): `paper` (#F5F2EC / #1A2420), `white` (#FFFFFF / #1A2420), `sand` (#E8E1D5 / #1A2420),
-`sage` (#E4E9E2 / #1A2420, promo and fabric bands), `ink` (#163322 / #F5F2EC). Accent and buttons on every light scheme are Sakooon green #204830 with white text;
-on `ink` they invert to paper. Measured contrast (scripts in docs/visual-qa.md): foreground >= 12:1, muted >= 5.1:1, accent >= 7.9:1, button text >= 10:1 on every scheme.
+Schemes (Phase 2, D17; recoloured to navy by D28): `paper` (#F5F2EC / #1A2420), `white` (#FFFFFF / #1A2420), `sand` (#E8E1D5 / #1A2420),
+`sage` (now pale blue #E3E8EF / #1A2420, border #C8D0DC, muted #545E70; promo and fabric bands; the id stays `sage` because sections reference it),
+`ink` (navy #1A2B47 with a radial gradient #24385C to #1A2B47 / #F5F2EC, border #34466A, muted #B8C1D1). Accent and buttons on every light scheme are Sakooon navy #1A2B47 with white text;
+on `ink` they invert to paper. Contrast for the navy values (WCAG formula, as in docs/visual-qa.md): foreground >= 12.3:1, muted >= 5.1:1, navy accent >= 10.9:1 on every light scheme, white on navy buttons 14.2:1; on `ink`, paper text 12.7:1 (10.5:1 on the lighter gradient centre) and muted 7.8:1.
 Muted text must hold AA on its background (min 4.5:1 for body, 3:1 for >=24px).
 
 ### Typography
@@ -77,11 +78,12 @@ Skip link, landmark roles, visible focus ring everywhere (`:focus-visible`), 44p
 reduced-motion support, no information by colour alone (swatches have names).
 
 ## Brand (Phase 2, D17)
-- **Sakooon green #204830**: the only brand colour, measured as the dominant pixel of `SAKOOON logo.png`. Used for buttons, links, focus rings, the `ink` scheme (#163322, a darker step of the same hue), swatch borders on selection. No gold, no navy.
-- **Neutrals**: paper #F5F2EC (default page), white (product grids, PDP), sand #E8E1D5 (footers, quiet bands), sage #E4E9E2 (fabric and promo bands). Text #1A2420 (green-black), muted #5C645E, hairline #D8D3C9.
+- **Sakooon navy #1A2B47** (D28, replaces the old green #204830): the brand colour for buttons, links, focus rings, swatch borders on selection and the `ink` scheme (navy, with a radial gradient from #24385C). The `sage` scheme is now a pale blue tint (#E3E8EF).
+- **Gold** (D29, D30): used only in logo artwork, never as a UI colour or token. The footer (navy `ink` scheme) shows the gold Sakooon Homes logo `assets/sakooon-homes-logo-gold.webp` by default, with the gold S emblem `assets/sakooon-emblem-gold.webp` as an option; the favicons (32, 180, 512) are the gold S emblem on a navy tile; the link-preview fallback `assets/sakooon-share.jpg` is a 1200x630 navy card with the gold logo.
+- **Neutrals**: paper #F5F2EC (default page), white (product grids, PDP), sand #E8E1D5 (announcement bar, quiet bands), `sage` pale blue #E3E8EF (fabric and promo bands); the footer is navy `ink` (D29). Text #1A2420 (green-black), muted #5C645E, hairline #D8D3C9.
 - **Logo artwork** (`assets/`, transparent PNG, generated from the source logo by `tools/`-free sharp script, re-run only when the source changes):
   `sakooon-wordmark.png` 640×82 (header, 1 colour), `sakooon-mark.png` 480×331 (calligraphy "سکون"), `sakooon-logo-stacked.png` 640×559 (mark + wordmark + tagline),
-  each with a `-light` twin in paper for dark or transparent backgrounds; `sakooon-favicon-{32,180,512}.png` (paper mark on green).
+  each with a `-light` twin in paper for dark or transparent backgrounds (recoloured to navy by D28); `sakooon-favicon-{32,180,512}.png` (gold S emblem on navy, D30).
   Render via `{% render 'brand-logo', variant: 'wordmark'|'mark'|'stacked', tone: 'dark'|'light', priority: true %}`; a merchant upload in Theme settings > Logo overrides the bundled artwork.
   Header logo width default 120px (wordmark), which gives a 15px cap height at desktop; mobile 90px.
 - **Typography** (D22): headings in Playfair Display 400 (theme heading font), everything else Inter 400. Change both in Theme settings > Typography; no code holds a font name.

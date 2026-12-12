@@ -2,6 +2,7 @@
   Responsive image. Owner: Fable. See docs/component-contracts.md section 6.
   {% render 'image', image: product.featured_image, sizes: '(min-width: 1024px) 50vw, 100vw', aspect: '4/5', priority: true, class: 'card__img' %}
   Renders a placeholder when image is blank (placeholder: 'product-1' etc.).
+  priority: true = eager + fetchpriority high (LCP); 'eager' = eager at normal priority (loaded up front but not competing with the LCP).
   decorative: true (or alt: '') renders alt="" for images next to visible text (cards), avoiding redundant alt.
   crop: 'center' | 'top' | 'bottom' | 'left' | 'right' (with aspect): every srcset candidate is cropped server-side to the aspect ratio,
   so a portrait packshot shown in a 21:10 banner downloads only the banner pixels (Shopify image_url width + height + crop).
@@ -9,6 +10,8 @@
   then cut the aspect from that area, centred horizontally (Shopify image_url crop: 'region' + crop_left/top/width/height).
   region: 'x,y,w,h' in percent of the source (with aspect + crop), e.g. '50,62,25,38' = a detail tile of a collage; the aspect is cut
   from that rectangle, centred. Takes precedence over region_height.
+  hover_only: true wraps the image in a <picture> whose real candidates sit on a (hover: hover) source over a 1x1 blank
+  fallback, so touch devices never download it (product card hover image). display: none alone would not stop the fetch.
 {%- endcomment -%}
 {%- liquid
   assign widths_str = widths | default: '320,480,640,768,960,1280,1600,1920,2400'
@@ -16,7 +19,9 @@
   assign sizes = sizes | default: '100vw'
   assign loading = 'lazy'
   assign fetchpriority = 'auto'
-  if priority
+  if priority == 'eager'
+    assign loading = 'eager'
+  elsif priority
     assign loading = 'eager'
     assign fetchpriority = 'high'
   endif
@@ -141,10 +146,15 @@
       endif
     endif
   -%}
+  {%- if hover_only -%}
+    <picture>
+      <source media="(hover: hover)" srcset="{{ srcset }}" sizes="{{ sizes }}" width="{{ out_w }}" height="{{ out_h }}">
+      {%- assign src_base = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' -%}
+      {%- assign srcset = '' -%}
+  {%- endif -%}
   <img
     src="{{ src_base }}"
-    srcset="{{ srcset }}"
-    sizes="{{ sizes }}"
+    {%- if srcset != blank %} srcset="{{ srcset }}" sizes="{{ sizes }}"{% endif %}
     width="{{ out_w }}"
     height="{{ out_h }}"
     alt="{{ alt_text | escape }}"
@@ -154,6 +164,7 @@
     class="image{% if class %} {{ class }}{% endif %}"
     {%- if aspect and aspect != 'natural' %} style="--aspect: {{ aspect }}"{% endif -%}
   >
+  {%- if hover_only %}</picture>{% endif -%}
 {%- else -%}
   {% render 'placeholder', name: placeholder, class: class, aspect: aspect %}
 {%- endif -%}

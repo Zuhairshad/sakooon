@@ -15,6 +15,7 @@ product-recommendations, cart-recommendations, facets-form, product-gallery, var
 /* ---------- Swatches (snippets/swatches.liquid) ---------- */
 .swatches { --swatch-size: 16px; --swatch-hit: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .swatches--md { --swatch-size: 20px; --swatch-hit: 36px; --swatch-hit-w: 44px; gap: 2px; }
+@media (max-width: 1023.98px) { .swatches--md { --swatch-hit: 44px; } } /* 44px touch target; the chip itself stays 20px */
 .swatches__item { display: flex; }
 .swatch {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -51,7 +52,7 @@ product-recommendations, cart-recommendations, facets-form, product-gallery, var
 .product-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); height: 100%; }
 .product-card__media { display: block; background: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background)); }
 .product-card__media .image, .product-card__media .placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.product-card__media.media--natural .image:first-child { position: relative; }
+.product-card__media.media--natural > .image:first-child { position: relative; }
 .product-card__image--secondary { opacity: 0; transition: opacity 200ms linear; }
 @media (hover: hover) {
   .product-card--has-secondary:hover .product-card__image--secondary,
@@ -60,7 +61,7 @@ product-recommendations, cart-recommendations, facets-form, product-gallery, var
 .product-card__badge {
   position: absolute; top: var(--space-1); left: var(--space-1); z-index: 1;
   padding: 2px var(--space-1) 1px; border-radius: 2px;
-  font-size: 10px; line-height: 14px; letter-spacing: var(--tracking-wide); text-transform: uppercase;
+  font-size: 12px; line-height: 16px; letter-spacing: var(--tracking-wide); text-transform: uppercase;
   background: var(--color-background); color: var(--color-foreground);
 }
 .product-card__badge.card__badge--sale { background: var(--color-sale); color: var(--color-background); }
@@ -90,6 +91,11 @@ product-recommendations, cart-recommendations, facets-form, product-gallery, var
 .quantity--sm { height: 36px; }
 .quantity__button { display: grid; place-items: center; width: var(--touch-target); color: inherit; }
 .quantity--sm .quantity__button { width: 36px; }
+/* Touch: 44x44 hit area without a taller stepper (the pseudo-element extends the 34px buttons 5px up and down). */
+@media (max-width: 1023.98px) {
+  .quantity--sm .quantity__button { position: relative; width: var(--touch-target); }
+  .quantity--sm .quantity__button::before { content: ""; position: absolute; inset: -5px 0; }
+}
 .quantity__button:disabled { opacity: .35; cursor: default; }
 .quantity__button:focus-visible { outline-offset: -3px; }
 /* doubled class beats base.css input[type=number] */
@@ -323,6 +329,7 @@ predictive-search.is-loading .search-drawer__body { opacity: .6; }
 }
 @media (max-width: 767.98px) {
   .product-gallery__arrow { width: 38px; height: 38px; }
+  .product-gallery__arrow::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; } /* 44px hit area */
   .product-gallery__arrow[data-gallery-prev] { left: var(--space-3); }
   .product-gallery__arrow[data-gallery-next] { right: var(--space-3); }
 }
@@ -381,7 +388,7 @@ predictive-search.is-loading .search-drawer__body { opacity: .6; }
 .buy-buttons__add:not(:has(.buy-buttons__price)) { justify-content: center; }
 .buy-buttons__price { display: inline-flex; align-items: baseline; gap: var(--space-2); font-size: 18px; }
 .buy-buttons__price s { opacity: .6; }
-.buy-buttons__low-stock { align-self: flex-end; font-size: 10px; line-height: 14px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-foreground-muted); }
+.buy-buttons__low-stock { align-self: flex-end; font-size: 12px; line-height: 16px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-foreground-muted); }
 .buy-buttons__noscript { margin-bottom: var(--space-2); }
 
 /* Accordions (snippets/product-accordions.liquid) */

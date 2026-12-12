@@ -21,7 +21,18 @@
   {%- if body_font_italic -%}{{ body_font_italic | font_face: font_display: 'swap' }}{%- endif -%}
 
   {%- for scheme in settings.color_schemes -%}
-    {%- assign s = scheme.settings -%}
+    {%- liquid
+      assign s = scheme.settings
+      comment
+        Focus ring per scheme: a var() in a custom property resolves where it is declared, so a ring set once on :root
+        kept the root accent (navy) inside the navy ink footer. Falls back to the foreground when the accent is under 3:1.
+      endcomment
+      assign focus_color = s.accent
+      assign focus_contrast = s.accent | color_contrast: s.background
+      if focus_contrast < 3
+        assign focus_color = s.foreground
+      endif
+    -%}
     {% if forloop.index == 1 %}:root,{% endif %}
     .color-scheme-{{ scheme.id }} {
       --color-background: {{ s.background }};
@@ -35,6 +46,7 @@
       --color-button-bg: {{ s.button_background }};
       --color-button-text: {{ s.button_text }};
       --color-button-border: {{ s.button_border }};
+      --focus-ring: 2px solid {{ focus_color }};
       color: var(--color-foreground);
       background-color: var(--color-background);
     }

@@ -5,12 +5,12 @@
       "settings": {
         "show_breadcrumbs": false,
         "heading": "",
-        "text": "<p>How to wash, dry, iron and store cotton bed sheets and pillow covers. Cotton and cotton satin sheets get softer with use when they are washed gently and dried with a little patience.</p>",
+        "text": "<p>How to wash, dry, iron and store cotton satin and microfibre bed sheets and pillow covers. Cotton satin sheets get softer with use when they are washed gently and dried with a little patience.</p>",
         "padding_top": 20,
         "padding_bottom": 48,
         "heading_size": "h1",
         "layout": "page",
-        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin, microfibre and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "color_scheme": "white"
       }
     },
@@ -48,7 +48,7 @@
           "settings": {
             "icon": "iron",
             "heading": "Ironing",
-            "text": "<ul><li>Cotton satin: if you iron, use a low to medium setting on the reverse to protect the sheen.</li><li>Quilted and embossed fabric: we suggest not ironing, as heat and pressure can flatten a raised pattern.</li></ul>"
+            "text": "<ul><li>Cotton satin: if you iron, use a low to medium setting on the reverse to protect the sheen.</li><li>Microfibre: if you iron, use a low setting, as high heat can damage synthetic fibres.</li></ul>"
           }
         },
         "t3": {
@@ -74,31 +74,6 @@
         "list_style": "dash",
         "item_heading_size": "text-body",
         "padding_top": 16,
-        "padding_bottom": 64
-      }
-    },
-    "symbols": {
-      "type": "care-guide",
-      "blocks": {
-        "s": {
-          "type": "symbols",
-          "settings": {
-            "heading": "",
-            "symbols": "wash-40, no-bleach, tumble-low",
-            "show_labels": true
-          }
-        }
-      },
-      "block_order": [
-        "s"
-      ],
-      "settings": {
-        "heading": "Care label: Quilted Bed Sheet Set",
-        "heading_size": "h4",
-        "text": "<p>These are the care instructions given for our Quilted Bed Sheet Set. Other products may differ, so check each label.</p>",
-        "layout": "stacked",
-        "content_width": "page",
-        "padding_top": 0,
         "padding_bottom": 64
       }
     },
@@ -133,13 +108,6 @@
             "answer": "<p>Yes. A first wash softens the fabric and removes any finish left from making it. Wash new sets on their own the first time.</p>"
           }
         },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Can I iron quilted bed sheets?",
-            "answer": "<p>We suggest not ironing quilted or embossed fabric, as heat and pressure can flatten the raised pattern. Smooth it by hand as it dries instead; it resists wrinkles.</p>"
-          }
-        },
         "q5": {
           "type": "question",
           "settings": {
@@ -153,7 +121,6 @@
         "q1",
         "q2",
         "q3",
-        "q4",
         "q5"
       ],
       "settings": {
@@ -212,7 +179,6 @@
     "hero",
     "nav",
     "care",
-    "symbols",
     "faq",
     "more"
   ]

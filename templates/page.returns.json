@@ -7,7 +7,7 @@
         "show_breadcrumbs": false,
         "heading": "",
         "heading_size": "h1",
-        "text": "<p>Returns and exchanges within 7 days of delivery. The cost of sending an item back is paid by the customer.</p>",
+        "text": "<p>Returns and exchanges within 7 days of delivery. For a change of mind, you pay the cost of sending the item back. If an item arrives damaged, defective or wrong, we cover delivery both ways.</p>",
         "note": "",
         "color_scheme": "white",
         "padding_top": 20,
@@ -44,21 +44,21 @@
           "type": "question",
           "settings": {
             "question": "Can I exchange an item?",
-            "answer": "<p>Yes. You can return or exchange an item within 7 days of receiving it.</p>"
+            "answer": "<p>Yes, within 7 days of delivery. The item must be unused, unwashed, with its tags and in its original packaging. You pay the cost of sending it back to us, and Rs. 250 for delivery of the replacement.</p>"
           }
         },
         "q_1_2": {
           "type": "question",
           "settings": {
             "question": "How long do I have to ask for an exchange?",
-            "answer": "<p>7 days from the day you receive your order.</p>"
+            "answer": "<p>7 days from the day your order is delivered.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "How do I start an exchange?",
-            "answer": "<p>Write to us through our <a href=\"/pages/contact\">contact page</a> within 7 days of delivery with your order number and the item you want to return or exchange. We will reply with the return address and next steps.</p>"
+            "answer": "<p>Please contact us before you send anything back. Write to us through our <a href=\"/pages/contact\">contact page</a> within 7 days of delivery with your order number and the item you want to return or exchange. We will reply with the return address and next steps.</p>"
           }
         },
         "group_2": {
@@ -72,28 +72,35 @@
           "type": "question",
           "settings": {
             "question": "Can I return an item for a refund?",
-            "answer": "<p>Yes, within 7 days of receiving it. Please send items back unused, unwashed and in their original packaging, so they can be checked and accepted.</p>"
+            "answer": "<p>Yes, within 7 days of delivery. Items must come back in the same condition you received them: unused, unwashed, with tags and in their original packaging. We may reduce your refund if an item has been used, damaged or handled more than necessary.</p>"
           }
         },
         "q_2_2": {
           "type": "question",
           "settings": {
             "question": "Which items can't be returned?",
-            "answer": "<p>Items that have been used or washed, or that come back without their original packaging, cannot be accepted.</p>"
+            "answer": "<p>For hygiene reasons, pillows, toppers, mattress protectors and towels cannot be returned once opened, unless they are damaged, defective or not the item you ordered.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "Who pays for return delivery?",
-            "answer": "<p>The cost of sending an item back is paid by the customer.</p>"
+            "answer": "<p>For a change-of-mind return, you pay the cost of sending the item back. If an item is damaged, defective or not what you ordered, we cover delivery both ways.</p>"
           }
         },
         "q_2_4": {
           "type": "question",
           "settings": {
             "question": "When will I receive my refund?",
-            "answer": "<p>Once your return reaches us and has been checked, we will confirm your refund and how it will be paid.</p>"
+            "answer": "<p>Once your return reaches us and has been checked, we will let you know if your refund is approved. Refunds for cash on delivery orders are paid by bank transfer, and your bank may need a little extra time to post it. The Rs. 250 delivery charge is refunded only if the item was damaged, defective or not the item you ordered.</p>"
+          }
+        },
+        "q_2_5": {
+          "type": "question",
+          "settings": {
+            "question": "What if my item arrives damaged or wrong?",
+            "answer": "<p>Please check your order when it arrives. If an item is damaged, defective or not what you ordered, contact us within 7 days of delivery with your order number and a photo of the item and its packaging. We will send a replacement of the same item and cover delivery both ways. If it is out of stock, we will give you a full refund, including the Rs. 250 delivery charge.</p>"
           }
         }
       },
@@ -106,7 +113,8 @@
         "q_2_1",
         "q_2_2",
         "q_2_3",
-        "q_2_4"
+        "q_2_4",
+        "q_2_5"
       ],
       "settings": {
         "content_width": "page",

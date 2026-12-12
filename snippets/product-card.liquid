@@ -81,7 +81,8 @@
       {%- if primary != blank -%}
         {%- render 'image', image: primary, sizes: sizes, aspect: aspect, priority: priority, class: 'product-card__image' -%}
         {%- if secondary -%}
-          {%- render 'image', image: secondary, sizes: sizes, aspect: aspect, class: 'product-card__image product-card__image--secondary' -%}
+          {%- comment -%} hover_only: only hover-capable devices download the hover image; touch never shows it. {%- endcomment -%}
+          {%- render 'image', image: secondary, sizes: sizes, aspect: aspect, hover_only: true, class: 'product-card__image product-card__image--secondary' -%}
         {%- endif -%}
       {%- else -%}
         {%- render 'placeholder', name: 'product-1', aspect: aspect, class: 'product-card__image' -%}
@@ -96,7 +97,8 @@
           <p class="product-card__vendor">{{ product.vendor }}</p>
         {%- endif -%}
         <{{ heading_tag }} class="product-card__title">
-          <a href="{{ product.url }}" class="product-card__link">{{ product.title }}</a>
+          {%- comment -%} The visible badge sits in the aria-hidden image link; repeat it here for screen readers. {%- endcomment -%}
+          <a href="{{ product.url }}" class="product-card__link">{{ product.title }}{% if badge != blank %}<span class="visually-hidden"> ({{ badge }})</span>{% endif %}</a>
         </{{ heading_tag }}>
         {%- render 'price', product: product, price_class: 'product-card__price' -%}
       </div>

@@ -38,27 +38,26 @@
       .filter((el) => el.offsetParent !== null || el === document.activeElement);
   };
 
-  /* Focus trap (one at a time) */
+  /* Focus trap (one at a time). First/last focusable are looked up on every Tab, not cached at open:
+     drawer content can be re-rendered while open (cart drawer), which would leave cached nodes detached. */
   const trap = { container: null, handlers: {} };
   theme.trapFocus = function (container, elementToFocus) {
     theme.removeTrapFocus();
-    const focusable = theme.getFocusableElements(container);
-    const first = focusable[0], last = focusable[focusable.length - 1];
     trap.container = container;
-    trap.handlers.focusin = (e) => { if (e.target !== container && e.target !== last && e.target !== first) return; document.addEventListener('keydown', trap.handlers.keydown); };
-    trap.handlers.focusout = () => document.removeEventListener('keydown', trap.handlers.keydown);
     trap.handlers.keydown = (e) => {
-      if (e.code !== 'Tab') return;
-      if (e.target === last && !e.shiftKey) { e.preventDefault(); first.focus(); }
-      if ((e.target === container || e.target === first) && e.shiftKey) { e.preventDefault(); last.focus(); }
+      if (e.key !== 'Tab') return;
+      const focusable = theme.getFocusableElements(container);
+      const active = document.activeElement;
+      if (!focusable.length) { e.preventDefault(); container.focus({ preventScroll: true }); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      const outside = !container.contains(active);
+      if (!e.shiftKey && (active === last || outside)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && (active === first || active === container || outside)) { e.preventDefault(); last.focus(); }
     };
-    document.addEventListener('focusout', trap.handlers.focusout);
-    document.addEventListener('focusin', trap.handlers.focusin);
+    document.addEventListener('keydown', trap.handlers.keydown);
     (elementToFocus || container).focus({ preventScroll: true });
   };
   theme.removeTrapFocus = function (elementToFocus) {
-    document.removeEventListener('focusin', trap.handlers.focusin);
-    document.removeEventListener('focusout', trap.handlers.focusout);
     document.removeEventListener('keydown', trap.handlers.keydown);
     trap.container = null;
     if (elementToFocus) elementToFocus.focus({ preventScroll: true });

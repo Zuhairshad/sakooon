@@ -24,7 +24,8 @@
           <div class="contact-form__fields">
             <div class="field">
               <label class="field__label" for="ContactForm-name">{{ 'editorial.contact.name' | t }}</label>
-              <input class="field__input" type="text" id="ContactForm-name" name="contact[{{ 'editorial.contact.name' | t }}]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" autocomplete="name">
+              {%- comment -%} contact[name] / contact[phone] (not the translated label) so form.name / form.phone refill the fields after an error. {%- endcomment -%}
+              <input class="field__input" type="text" id="ContactForm-name" name="contact[name]" value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}" autocomplete="name">
             </div>
             <div class="field">
               <label class="field__label" for="ContactForm-email">{{ 'editorial.contact.email' | t }} <span aria-hidden="true">*</span></label>
@@ -34,7 +35,7 @@
             {%- if s.show_phone -%}
               <div class="field">
                 <label class="field__label" for="ContactForm-phone">{{ 'editorial.contact.phone' | t }}</label>
-                <input class="field__input" type="tel" id="ContactForm-phone" name="contact[{{ 'editorial.contact.phone' | t }}]" value="{{ form.phone }}" autocomplete="tel">
+                <input class="field__input" type="tel" id="ContactForm-phone" name="contact[phone]" value="{{ form.phone | escape }}" autocomplete="tel">
               </div>
             {%- endif -%}
             {%- if s.show_order -%}

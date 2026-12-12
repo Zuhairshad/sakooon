@@ -7,7 +7,7 @@
         "show_breadcrumbs": false,
         "heading": "",
         "heading_size": "h1",
-        "text": "<p>Delivery across Pakistan in 5 to 7 days, for Rs. 250 per order, with cash on delivery.</p>",
+        "text": "<p>Delivery across Pakistan in 5 to 7 working days, for Rs. 250 per order, with cash on delivery.</p>",
         "note": "",
         "color_scheme": "white",
         "padding_top": 20,
@@ -44,28 +44,28 @@
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": "<p>We deliver across Pakistan.</p>"
+            "answer": "<p>We deliver across Pakistan. For now we do not ship outside Pakistan.</p>"
           }
         },
         "q_1_2": {
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Delivery takes 5 to 7 days from the day your order is confirmed.</p>"
+            "answer": "<p>We dispatch orders within 1 to 2 working days. Delivery takes 5 to 7 working days from the day your order is confirmed. Working days are Monday to Saturday, not counting public holidays. These times are estimates, and courier delays or bad weather can sometimes slow things down.</p>"
           }
         },
         "q_1_3": {
           "type": "question",
           "settings": {
             "question": "How much does delivery cost?",
-            "answer": "<p>Delivery costs Rs. 250 per order, added at checkout.</p>"
+            "answer": "<p>Delivery is a flat Rs. 250 per order, added at checkout. There is no free delivery threshold.</p>"
           }
         },
         "q_1_4": {
           "type": "question",
           "settings": {
             "question": "Do you offer cash on delivery?",
-            "answer": "<p>Yes. We offer cash on delivery (COD) for now. You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
+            "answer": "<p>Yes. All orders are cash on delivery (COD). You pay the courier in cash when your order arrives, so there is nothing to pay online.</p>"
           }
         },
         "group_2": {
@@ -86,14 +86,14 @@
           "type": "question",
           "settings": {
             "question": "What if my order is late?",
-            "answer": "<p>Orders usually arrive within 5 to 7 days. If yours has not arrived after 7 days, write to us with your order number and we will look into it.</p>"
+            "answer": "<p>Orders usually arrive within 5 to 7 working days. If yours has not arrived after 7 working days, write to us with your order number and we will look into it.</p>"
           }
         },
         "q_2_3": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged?",
-            "answer": "<p>Write to us within 7 days of delivery with your order number and a photo of the item and its packaging, and we will help you sort it out.</p>"
+            "answer": "<p>Write to us within 7 days of delivery with your order number and a photo of the item and its packaging. We will send a replacement of the same item and cover delivery both ways. If it is out of stock, we will give you a full refund, including the Rs. 250 delivery charge.</p>"
           }
         }
       },

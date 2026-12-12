@@ -159,3 +159,12 @@ from the supplied PNG with its bronze lifted to a lighter gold so it reads on na
 Shared links (WhatsApp, Facebook, etc.) without a page image now fall back to `assets/sakooon-share.jpg`, a 1200x630 navy card
 with the lighter gold Sakooon Homes logo, instead of the old calligraphy stacked logo. The bundled favicons (32, 180, 512) are
 now the gold S emblem on a navy tile. Product and article pages still share their own image.
+
+## 2026-12-12 D31: Help pages follow the published policies; quilted set removed from content
+The refund and shipping policies (updated 2026-12-10 in Shopify) now settle what D26 left as assumed. /pages/returns,
+/pages/shipping and the FAQ use their wording: 7 days from delivery; unused, unwashed, with tags and in original packaging;
+no returns of opened pillows, toppers, mattress protectors or towels unless damaged, defective or wrong; exchanges cost the
+return postage plus Rs. 250 for the replacement's delivery; COD refunds by bank transfer; dispatch in 1-2 working days and
+delivery in 5-7 working days. The Quilted Bed Sheet Set is a draft, so the quilted-cotton fabric is no longer shown: the
+fabric guide, its compare table and the care guide's Care by fabric section now pick cotton-satin, microfibre-fill and
+cotton-microfibre by block, and the homepage fabric discovery drops its quilted tab.

@@ -1,7 +1,8 @@
 {%- comment -%}
   One cart line, shared by the cart drawer and the cart page. Owner: shad-d8.
   {% render 'cart-line', item: item, index: forloop.index, id_prefix: section.id %}
-  Quantity and remove are handled by <cart-items> (assets/cart.js) via /cart/change.js with `line: index`.
+  Quantity and remove are handled by <cart-items> (assets/cart.js) via /cart/change.js with `id: item.key` (data-key below;
+  indexes shift when a line is removed while another change is queued).
   Without JS the quantity input is a field of the surrounding cart form (`updates[]`) and remove is a /cart/change link.
 {%- endcomment -%}
 {%- liquid

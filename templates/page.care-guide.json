@@ -5,12 +5,12 @@
       "settings": {
         "show_breadcrumbs": false,
         "heading": "",
-        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p>",
+        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton satin and microfibre bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p>",
         "padding_top": 20,
         "padding_bottom": 48,
         "heading_size": "h1",
         "layout": "page",
-        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
+        "note": "<p><strong>General guidance.</strong> This is general advice for caring for cotton, cotton satin, microfibre and polyester fills. It is not specific to one product. Always follow the care label on your item first.</p>",
         "color_scheme": "white"
       }
     },
@@ -21,9 +21,9 @@
           "type": "topic",
           "settings": {
             "icon": "none",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-ivory.png",
+            "image": "shopify://shop_images/silver-lustre-cotton-satin-bedsheet-set-on-bed.webp",
             "heading": "Bed sheets",
-            "text": "<p>How to wash, dry, iron and store cotton, cotton satin and quilted cotton sheets and pillow covers so they stay soft and keep their colour. General guidance, plus the care given for our Quilted Bed Sheet Set.</p>",
+            "text": "<p>How to wash, dry, iron and store cotton satin and microfibre sheets and pillow covers so they stay soft and keep their colour.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-bedsheets"
           }
@@ -68,6 +68,31 @@
     },
     "fabrics": {
       "type": "fabric-guide",
+      "blocks": {
+        "f1": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "cotton-satin"
+          }
+        },
+        "f2": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "microfibre-fill"
+          }
+        },
+        "f3": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "cotton-microfibre"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
       "settings": {
         "heading": "Care by fabric",
         "heading_size": "h4",
@@ -150,8 +175,8 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "What temperature should I wash cotton bedsheets at?",
-            "answer": "<p>Follow the care label first. Our Quilted Bed Sheet Set is machine washable at 40°C. A cool or warm wash with a mild detergent is gentle on most cotton and cotton satin.</p>"
+            "question": "What temperature should I wash cotton bed sheets at?",
+            "answer": "<p>Follow the care label first. A cool or warm wash with a mild detergent is gentle on most cotton and cotton satin.</p>"
           }
         },
         "q2": {

@@ -74,7 +74,7 @@
           "type": "category",
           "settings": {
             "collection": "bed-sheets",
-            "image": "shopify://shop_images/sakooon-yarn-dyed-bed-sheet-set-seashell_11507b5e-7015-4618-a3fe-cd9bad0088dd.png",
+            "image": "shopify://shop_images/silver-lustre-cotton-satin-bedsheet-set-on-bed.webp",
             "label": ""
           }
         },
@@ -135,7 +135,7 @@
         "columns_desktop": 6,
         "image_ratio": "portrait",
         "label_style": "chip",
-        "mobile_layout": "scroll",
+        "mobile_layout": "grid",
         "color_scheme": "paper",
         "padding_top": 64,
         "padding_bottom": 64
@@ -209,21 +209,6 @@
             ]
           }
         },
-        "fabric-2": {
-          "type": "shade",
-          "settings": {
-            "fabric": "quilted-cotton",
-            "name": "Quilted cotton",
-            "closeup_image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
-            "region": "35,71,30.5,29",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
-            "region_height": 44,
-            "show_context": true,
-            "products": [
-              "quilted-bed-sheet-set-king"
-            ]
-          }
-        },
         "fabric-3": {
           "type": "shade",
           "settings": {
@@ -257,14 +242,13 @@
       },
       "block_order": [
         "fabric-1",
-        "fabric-2",
         "fabric-3",
         "fabric-4"
       ],
       "settings": {
         "heading": "Choose by fabric",
         "heading_size": "h3",
-        "text": "<p>Cotton satin, quilted cotton and soft microfibre fills. Pick one to see it up close.</p>",
+        "text": "<p>Cotton satin and soft microfibre fills. Pick one to see it up close.</p>",
         "eyebrow": "Fabric",
         "color_scheme": "sage",
         "padding_top": 96,
@@ -278,8 +262,8 @@
           "type": "value",
           "settings": {
             "icon": "none",
-            "heading": "Designed in Pakistan",
-            "text": "<p>Bedding planned for the homes we know.</p>",
+            "heading": "Find your size",
+            "text": "<p>A simple guide to measuring your bed and choosing a size.</p>",
             "link_label": "Size guide",
             "link": "/pages/size-guide"
           }
@@ -288,8 +272,8 @@
           "type": "value",
           "settings": {
             "icon": "none",
-            "heading": "Cotton, kept plain",
-            "text": "<p>Quilted cotton and yarn-dyed cotton satin, nothing fussy.</p>",
+            "heading": "Fabrics, kept plain",
+            "text": "<p>Cotton satin and soft microfibre, nothing fussy.</p>",
             "link_label": "Fabric guide",
             "link": "/pages/fabric-guide"
           }
@@ -334,7 +318,7 @@
         "eyebrow": "",
         "heading": "",
         "heading_size": "h3",
-        "text": "<p>Soft, simple bedding designed in Pakistan, in cotton satin and quilted cotton, for the quiet hour at the end of every day.</p>",
+        "text": "<p>Soft, simple bedding in cotton satin and microfibre, for the quiet hour at the end of every day.</p>",
         "button_label": "",
         "button_link": "",
         "button_style": "tertiary",
@@ -410,7 +394,7 @@
         "products_to_show": 12,
         "card_width": 256,
         "image_ratio": "portrait",
-        "view_all_label": "Shop all bedding",
+        "view_all_label": "Shop all",
         "view_all_style": "primary",
         "color_scheme": "white",
         "padding_top": 64,

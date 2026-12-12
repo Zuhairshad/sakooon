@@ -29,10 +29,24 @@
   comment
     The light logo twin is only shown over a leading hero; it is eager on the home page (always a hero) and lazy elsewhere,
     where display: none keeps it from loading unless the page actually opens with a hero.
+    On the home page the twin is the visible logo, so it gets the high fetch priority and the hidden default logo is
+    only eager (needed as soon as the header turns solid on scroll) so it does not compete with the twin and the hero.
   endcomment
+  assign has_twin = false
+  if transparent
+    if section.settings.transparent_logo != blank
+      assign has_twin = true
+    elsif settings.logo == blank and section.settings.transparent_text == 'light'
+      assign has_twin = true
+    endif
+  endif
   assign twin_priority = false
+  assign default_priority = true
   if request.page_type == 'index'
     assign twin_priority = true
+    if has_twin
+      assign default_priority = 'eager'
+    endif
   endif
   assign promo_blocks = section.blocks | where: 'type', 'mega_promo'
 -%}
@@ -40,7 +54,7 @@
 {%- capture logo -%}
   <a class="header__logo" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
     {%- if settings.logo != blank -%}<span class="visually-hidden">{{ shop.name }}</span>{%- endif -%}
-    {%- render 'brand-logo', variant: 'wordmark', tone: 'dark', width: settings.logo_width, priority: true, class: 'header__logo-img header__logo-img--default' -%}
+    {%- render 'brand-logo', variant: 'wordmark', tone: 'dark', width: settings.logo_width, priority: default_priority, class: 'header__logo-img header__logo-img--default' -%}
     {%- if transparent -%}
       {%- if section.settings.transparent_logo != blank -%}
         {%- render 'image', image: section.settings.transparent_logo, sizes: '240px', widths: '120,240,360,480', priority: twin_priority, class: 'header__logo-img header__logo-img--transparent', alt: '' -%}

@@ -32,8 +32,8 @@
           "settings": {
             "title": "Bed sheet sets",
             "handle": "bed-sheet-set",
-            "intro": "<p>Flat bed sheets that tuck in around the mattress. Both sets are King size and come with two matching pillow covers. Sizes as listed in the product descriptions.</p>",
-            "table": "Piece | Size (inches)\nYarn-dyed cotton satin bed sheet | 94 × 96\nQuilted bed sheet | 96 × 106\nPillow cover, 2 in each set | 19 × 29",
+            "intro": "<p>The table shows the sizes given for our Yarn-Dyed Cotton Satin Bed Sheet Set, a flat sheet that you tuck in around the mattress. Our printed and cotton satin bed sheet sets and our fitted sheet sets are King size, and the Little Sunshine set is Single size.</p>",
+            "table": "Piece | Size (inches)\nYarn-dyed cotton satin bed sheet | 94 × 96\nYarn-dyed pillow cover, 2 in the set | 19 × 29",
             "convert": false,
             "zebra": true,
             "note": "",
@@ -58,8 +58,8 @@
           "settings": {
             "title": "Duvet fillings",
             "handle": "duvet",
-            "intro": "<p>Duvet Comfort Filling, the insert that goes inside a duvet cover. Sizes as listed in the product description.</p>",
-            "table": "Size | Inches | Centimetres\nSingle | 60 × 90 | 152 × 240\nQueen | 90 × 95 | 230 × 240\nKing | 104 × 94 | 265 × 240",
+            "intro": "<p>Duvet Comfort Filling, the insert that goes inside a duvet cover. Inches as listed in the product description, with centimetres rounded to the nearest whole number.</p>",
+            "table": "Size | Inches | Centimetres\nSingle | 60 × 90 | 152 × 229\nQueen | 90 × 95 | 229 × 241\nKing | 104 × 94 | 264 × 239",
             "convert": false,
             "zebra": true,
             "note": "<p>For a full, fluffy look, choose a filling close to the size of your duvet cover.</p>",
@@ -71,8 +71,8 @@
           "settings": {
             "title": "Pillows",
             "handle": "pillow",
-            "intro": "<p>Duvet Comfort Pillow, sold as a pack of two. Size as listed in the product description.</p>",
-            "table": "Piece | Inches | Centimetres\n1 pillow | 20 × 30 | 48 × 76",
+            "intro": "<p>Duvet Comfort Pillow, sold as a single pillow or a pack of two. Inches as listed in the product description, with centimetres rounded to the nearest whole number.</p>",
+            "table": "Piece | Inches | Centimetres\n1 pillow | 20 × 30 | 51 × 76",
             "convert": false,
             "zebra": true,
             "note": "",
