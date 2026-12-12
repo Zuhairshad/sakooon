@@ -67,6 +67,9 @@ body:has(#MainContent > .shopify-section:first-child [data-header-overlay]) .hea
 }
 .header__logo-img { width: var(--header-logo-width-mobile, 90px); max-height: calc(var(--header-bar-height) - 16px); object-fit: contain; object-position: left center; }
 @media (min-width: 1024px) { .header__logo-img { width: var(--header-logo-width, 120px); } }
+/* Wide SAKOOON HOME lockup: sized by height so the lettering stays legible, not by the logo width setting. */
+.header__logo-img.brand-logo--home { width: auto; height: 28px; max-width: 52vw; }
+@media (min-width: 1024px) { .header__logo-img.brand-logo--home { height: 36px; max-width: none; } }
 .header__wordmark { font-size: var(--text-md); font-weight: var(--font-body-weight-bold, 500); letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; line-height: 1; }
 
 .header__nav > nav { height: 100%; }
