@@ -2,7 +2,55 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+
+  comment
+    Meta description: the page's own SEO description, else a short factual fallback for pages Shopify leaves blank
+    (size guide, /collections/all, /collections, policies, blog, cart), else the store description, else a store-wide
+    sentence. Fallbacks stay under 155 characters.
+  endcomment
+  assign meta_description = page_description | strip
+  if meta_description == blank
+    case request.page_type
+      when 'page'
+        if page.handle == 'size-guide' or page.template_suffix == 'size-guide'
+          assign meta_description = 'How to measure your bed and choose the right bed sheet, duvet cover, duvet and pillow sizes at ' | append: shop.name | append: '. Cash on Delivery across Pakistan.'
+        endif
+      when 'collection'
+        if collection.handle == 'all'
+          assign meta_description = 'Shop the full ' | append: shop.name | append: ' range: bed sheets, duvet covers, duvets, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
+        else
+          assign meta_description = 'Shop ' | append: collection.title | append: ' from ' | append: shop.name | append: '. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
+        endif
+      when 'list-collections'
+        assign meta_description = 'Browse every ' | append: shop.name | append: ' collection: bed sheets, duvet covers, duvets, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
+      when 'policy'
+        if request.path contains 'refund-policy'
+          assign meta_description = shop.name | append: ' refund policy: return unused, unwashed items with tags in their original packaging within 7 days of delivery, and how to start a return.'
+        elsif request.path contains 'shipping-policy'
+          assign meta_description = shop.name | append: ' shipping policy: dispatch in 1-2 working days, delivery in 5-7 working days, flat Rs. 250 per order, Cash on Delivery across Pakistan.'
+        elsif request.path contains 'privacy-policy'
+          assign meta_description = 'How ' | append: shop.name | append: ' collects, uses and protects your personal information when you browse and shop on our website.'
+        elsif request.path contains 'terms-of-service'
+          assign meta_description = 'The terms of service that apply when you browse and buy bedding from ' | append: shop.name | append: ' online.'
+        elsif request.path contains 'contact-information'
+          assign meta_description = 'Contact information for ' | append: shop.name | append: ': customer support by email and through the contact page on our website.'
+        else
+          assign policy_title = page_title | downcase
+          assign meta_description = 'Read ' | append: shop.name | append: "'s " | append: policy_title | append: '.'
+        endif
+      when 'blog'
+        assign meta_description = 'News, bedding care tips and updates from ' | append: shop.name | append: '.'
+      when 'cart'
+        assign meta_description = 'Your ' | append: shop.name | append: ' cart. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
+    endcase
+  endif
+  if meta_description == blank
+    assign meta_description = shop.description | strip
+  endif
+  if meta_description == blank
+    assign meta_description = shop.name | append: ' bedding: bed sheets, duvet covers, duvets, pillows, mattress protectors and towels. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
+  endif
+  assign og_description = meta_description
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -27,6 +75,9 @@
     assign noindex = true
   endif
 -%}
+{%- if meta_description != blank -%}
+  <meta name="description" content="{{ meta_description | escape }}">
+{%- endif -%}
 {%- if noindex -%}
   <meta name="robots" content="noindex,follow">
 {%- endif -%}

@@ -2,24 +2,57 @@
   "You may also like": Shopify Product Recommendations API (intent related). Owner: shad-d8.
   Rendered empty on the page; <product-recommendations> (assets/product.js) fetches this same section with
   /recommendations/products?product_id=&limit=&intent=related&section_id=<section.id> and swaps in the result.
-  Renders nothing when there are no recommendations.
+  When Shopify returns fewer than `limit` products (small catalogue), the API response is topped up with available
+  products from the product's first collection, then the whole catalogue, skipping the product itself and repeats.
+  Renders nothing when there is nothing to show.
 {%- endcomment -%}
 {%- liquid
   assign limit = section.settings.limit
   assign intent = section.settings.intent | default: 'related'
 -%}
+{%- capture cards -%}
+  {%- if recommendations.performed -%}
+    {%- assign shown = 0 -%}
+    {%- assign seen = ',' | append: product.id | append: ',' -%}
+    {%- for rec in recommendations.products -%}
+      {%- assign needle = ',' | append: rec.id | append: ',' -%}
+      {%- if seen contains needle -%}{%- continue -%}{%- endif -%}
+      {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- assign seen = seen | append: rec.id | append: ',' -%}
+      <li class="product-recs__item">{%- render 'product-card', product: rec, sizes: '(min-width: 1024px) 25vw, 45vw', swatch_limit: 3 -%}</li>
+    {%- endfor -%}
+    {%- if shown < limit and intent == 'related' -%}
+      {%- assign pools = 'collection,all' | split: ',' -%}
+      {%- for pool in pools -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        {%- if pool == 'collection' -%}
+          {%- assign fill = product.collections.first.products -%}
+        {%- else -%}
+          {%- assign fill = collections.all.products -%}
+        {%- endif -%}
+        {%- for rec in fill -%}
+          {%- assign needle = ',' | append: rec.id | append: ',' -%}
+          {%- if rec.available == false or seen contains needle -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign seen = seen | append: rec.id | append: ',' -%}
+          <li class="product-recs__item">{%- render 'product-card', product: rec, sizes: '(min-width: 1024px) 25vw, 45vw', swatch_limit: 3 -%}</li>
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
 <div class="section product-recs color-scheme-{{ section.settings.color_scheme }}" style="--section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px;">
   <product-recommendations
     class="product-recs__inner page-width page-width--full"
     data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ limit }}&intent={{ intent }}&section_id={{ section.id }}"
   >
-    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    {%- if cards != blank -%}
       <div data-recommendations>
         {%- if section.settings.heading != blank -%}<h2 class="product-recs__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
         <ul class="product-recs__list scroll-x no-scrollbar list-unstyled" role="list">
-          {%- for rec in recommendations.products -%}
-            <li class="product-recs__item">{%- render 'product-card', product: rec, sizes: '(min-width: 1024px) 25vw, 45vw', swatch_limit: 3 -%}</li>
-          {%- endfor -%}
+          {{- cards -}}
         </ul>
       </div>
     {%- endif -%}

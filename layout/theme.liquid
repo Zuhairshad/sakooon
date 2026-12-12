@@ -7,11 +7,16 @@
   <meta name="theme-color" content="{{ settings.color_schemes.white.settings.background | default: '#FFFFFF' }}">
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}
-    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
     <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
   {%- else -%}
-    {%- comment -%} Bundled Sakooon favicon (D17); the Theme settings favicon overrides it. {%- endcomment -%}
+    {%- comment -%} Bundled Sakooon favicon (D17); the Theme settings favicon overrides it. Google Search wants a multiple of 48px (48/96/192). {%- endcomment -%}
     <link rel="icon" type="image/png" sizes="32x32" href="{{ 'sakooon-favicon-32.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ 'sakooon-favicon-48.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ 'sakooon-favicon-96.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ 'sakooon-favicon-192.png' | asset_url }}">
     <link rel="icon" type="image/png" sizes="512x512" href="{{ 'sakooon-favicon-512.png' | asset_url }}">
     <link rel="apple-touch-icon" href="{{ 'sakooon-favicon-180.png' | asset_url }}">
   {%- endif -%}
@@ -23,7 +28,7 @@
     {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
     {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
   </title>
-  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {%- comment -%} meta-tags outputs the meta description (page_description, or a per-page fallback). {%- endcomment -%}
   {% render 'meta-tags' %}
   {%- unless settings.type_heading_font.system? -%}{{ settings.type_heading_font | font_url | preload_tag: as: 'font' }}{%- endunless -%}
   {%- unless settings.type_body_font.system? or settings.type_body_font == settings.type_heading_font -%}{{ settings.type_body_font | font_url | preload_tag: as: 'font' }}{%- endunless -%}

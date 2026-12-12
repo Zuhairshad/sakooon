@@ -6,6 +6,7 @@
    <announcement-bar>     rotating messages (hold on hover/focus), dismiss
    Storefront section helpers (this is the storefront area's one deferred script):
    <scroll-rail>          horizontal rails with prev/next buttons (featured collection, tiles, discovery)
+   [data-panel-url]       product-highlights tab panels whose cards load on first use of their tab
    <hero-video>           autoplay muted video with a pause control; paused under reduced motion and off screen
    <hotspot-pin>          shoppable image hotspots (button + popover card)
    Depends on window.theme from global.js (pubsub, trapFocus); every use is guarded.
@@ -365,6 +366,43 @@
     }
   }
   if (!customElements.get('scroll-rail')) customElements.define('scroll-rail', ScrollRail);
+
+  /* ---------- Deferred tab panels (sections/product-highlights.liquid) ----------
+     Panels after the first ship empty with data-panel-url (the section rendered where every panel is in the HTML).
+     The section is fetched once on the first hover, focus or open of a tab that needs it; every waiting panel is filled. */
+  const panelDocs = new Map();
+  const fillPanels = (url) => {
+    if (!panelDocs.has(url)) {
+      panelDocs.set(url, fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((html) => new DOMParser().parseFromString(html, 'text/html'))
+        .catch(() => { panelDocs.delete(url); return null; }));
+    }
+    return panelDocs.get(url).then((doc) => {
+      if (!doc) return;
+      document.querySelectorAll(`[data-panel-url="${CSS.escape(url)}"]`).forEach((panel) => {
+        const track = panel.querySelector('[data-rail-track]');
+        const source = doc.getElementById(panel.id)?.querySelector('[data-rail-track]');
+        if (!track || !source) return;
+        track.replaceChildren(...Array.from(source.children, (li) => document.importNode(li, true)));
+        panel.removeAttribute('data-panel-url');
+        panel.removeAttribute('aria-busy');
+        if (typeof panel.update === 'function') panel.update();
+      });
+    });
+  };
+  const deferredPanelFor = (tab) => {
+    const panel = tab && tab.getAttribute('role') === 'tab' && document.getElementById(tab.getAttribute('aria-controls'));
+    return panel && panel.dataset.panelUrl ? panel : null;
+  };
+  const warmPanel = (e) => { const panel = deferredPanelFor(e.target.closest && e.target.closest('[role="tab"]')); if (panel) fillPanels(panel.dataset.panelUrl); };
+  document.addEventListener('pointerover', warmPanel, { passive: true });
+  document.addEventListener('focusin', warmPanel);
+  document.addEventListener('theme:tabs:change', (e) => {
+    const panel = deferredPanelFor(e.detail && e.detail.tab);
+    if (!panel) return;
+    panel.setAttribute('aria-busy', 'true');
+    fillPanels(panel.dataset.panelUrl).then(() => panel.dataset.panelUrl && panel.removeAttribute('aria-busy'));
+  });
 
   /* ---------- <hero-video> ----------
      Wraps a muted, looping <video>. Autoplays only without reduced motion, pauses off screen, and exposes a

@@ -4,7 +4,8 @@
      keeps the URL in sync (replaceState) and publishes `variant:change` { sectionId, variant, product }.
    <product-form>: add to cart through theme.cart.add (cart.js), loading/error states, `cart:updated` opens the drawer.
    <product-gallery>: scroll-snap track with arrows + counter; swipe on touch; opens the zoom dialog at the clicked image.
-   <sticky-buy-bar>: shown once the main add button has scrolled out of view.
+   <sticky-buy-bar>: phones: shown whenever the main add button is not on screen (so there is a buy action on first view);
+     larger screens: shown once the main add button has scrolled out of view.
    Size guide: [data-size-guide-open] loads the guide page's [data-size-guide] into its dialog (falls back to the link). */
 (function () {
   'use strict';
@@ -248,20 +249,28 @@
   /* ---------- <sticky-buy-bar> ---------- */
   class StickyBuyBar extends HTMLElement {
     connectedCallback() {
+      this.phone = window.matchMedia('(max-width: 767.98px)');
+      this._onMedia = () => this.watch();
+      this.phone.addEventListener('change', this._onMedia);
       this.watch();
       this._onVariant = theme.pubsub.subscribe('variant:change', () => requestAnimationFrame(() => this.watch()));
     }
-    disconnectedCallback() { this.observer && this.observer.disconnect(); this._onVariant && this._onVariant(); }
+    disconnectedCallback() {
+      this.observer && this.observer.disconnect(); this._onVariant && this._onVariant();
+      this.phone && this.phone.removeEventListener('change', this._onMedia);
+    }
     watch() {
       this.observer && this.observer.disconnect();
       const target = document.querySelector(`#${CSS.escape(this.dataset.formId)} [data-add-button]`);
       if (!target || !('IntersectionObserver' in window)) return;
+      const phone = this.phone.matches;
+      // Phones: the gallery pushes the main button below the first screen, so the bar shows until the button itself is
+      // in view (above the bar's own ~61px strip). Larger screens: only after the button has scrolled above the viewport.
       this.observer = new IntersectionObserver(([entry]) => {
-        // Show only after the button has scrolled above the viewport, not before reaching it.
-        const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        this.hidden = !past;
-        document.documentElement.classList.toggle('has-sticky-bar', past);
-      });
+        const show = phone ? !entry.isIntersecting : !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        this.hidden = !show;
+        document.documentElement.classList.toggle('has-sticky-bar', show);
+      }, { rootMargin: phone ? '0px 0px -64px 0px' : '0px' });
       this.observer.observe(target);
     }
   }

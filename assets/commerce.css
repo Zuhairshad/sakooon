@@ -328,6 +328,8 @@ predictive-search.is-loading .search-drawer__body { opacity: .6; }
   color: #1A2420; background: rgba(255, 255, 255, .88);
 }
 @media (max-width: 767.98px) {
+  /* Cap the 3:4 slide (520px tall on a 390px phone) so the title, price and options start on the first screen. */
+  .product-gallery__slide > .media { max-height: 62vh; max-height: 62svh; }
   .product-gallery__arrow { width: 38px; height: 38px; }
   .product-gallery__arrow::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; } /* 44px hit area */
   .product-gallery__arrow[data-gallery-prev] { left: var(--space-3); }

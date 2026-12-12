@@ -2,6 +2,9 @@
   Product highlights: bestsellers / new arrivals rail with optional tabs. Owner: shad-2d.
   Pattern: Parachute tabbed product rail (title, filter tabs underneath, arrows above the rail, "view all" below).
   Each tab block picks a collection; one tab renders without a tab list. Tabs use <theme-tabs> (global.js).
+  Speed: on the home page only the first tab's cards are in the HTML. The other panels render as empty shells with
+  data-panel-url; header.js fetches this section once (Section Rendering API on /collections/all, where every panel
+  renders) when a tab is first hovered, focused or opened, and moves the cards in. The theme editor renders every panel.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -12,6 +15,11 @@
     the section caps at 1440px when every tab fits.
   endcomment
   assign fit_max = 4
+  assign lazy_tabs = false
+  if request.page_type == 'index' and request.design_mode == false and tab_count > 1
+    assign lazy_tabs = true
+  endif
+  assign panel_url = routes.all_products_collection_url | append: '?section_id=' | append: section.id
   assign all_fit = true
   for block in section.blocks
     assign tab_collection = block.settings.collection
@@ -54,14 +62,20 @@
           if fit
             assign card_sizes = '(min-width: 1024px) min(480px, 30vw), (min-width: 768px) 320px, 60vw'
           endif
+          assign deferred = false
+          if lazy_tabs and forloop.first == false and count > 0
+            assign deferred = true
+          endif
         -%}
-        <scroll-rail class="product-highlights__panel{% if fit %} product-highlights__panel--fit{% endif %}" id="{{ base_id }}-panel-{{ forloop.index }}"{% if tab_count > 1 %} role="tabpanel" aria-labelledby="{{ base_id }}-tab-{{ forloop.index }}"{% endif %}{% unless forloop.first %} hidden{% endunless %}>
+        <scroll-rail class="product-highlights__panel{% if fit %} product-highlights__panel--fit{% endif %}" id="{{ base_id }}-panel-{{ forloop.index }}"{% if tab_count > 1 %} role="tabpanel" aria-labelledby="{{ base_id }}-tab-{{ forloop.index }}"{% endif %}{% if deferred %} data-panel-url="{{ panel_url }}"{% endif %}{% unless forloop.first %} hidden{% endunless %}>
           <div class="rail-buttons rail-buttons--end">
             <button type="button" class="rail-button" data-rail-prev aria-label="{{ 'storefront.sections.previous' | t }}">{% render 'icon', icon: 'chevron-left', size: 18 %}</button>
             <button type="button" class="rail-button" data-rail-next aria-label="{{ 'storefront.sections.next' | t }}">{% render 'icon', icon: 'chevron-right', size: 18 %}</button>
           </div>
           <ul class="product-rail__track list-unstyled no-scrollbar{% if fit %} product-rail__track--fit{% endif %}"{% if fit %} style="--rail-count: {{ count }}"{% endif %} role="list" data-rail-track tabindex="0" aria-label="{{ block.settings.label | default: collection.title | default: s.heading | escape }}">
-            {%- if collection != blank and collection.products.size > 0 -%}
+            {%- if deferred -%}
+              {%- comment -%} Filled by header.js from the same section rendered on /collections/all. {%- endcomment -%}
+            {%- elsif collection != blank and collection.products.size > 0 -%}
               {%- for product in collection.products limit: s.products_to_show -%}
                 <li class="product-rail__item">{%- render 'product-card', product: product, image_ratio: s.image_ratio, sizes: card_sizes -%}</li>
               {%- endfor -%}
