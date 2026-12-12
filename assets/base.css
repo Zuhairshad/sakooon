@@ -49,6 +49,9 @@ body {
   display: flex; flex-direction: column;
 }
 body.scroll-locked { overflow: hidden; }
+/* Shopify Inbox chat launcher (app embed): sit above the product sticky buy bar, and hide behind open drawers/menus. */
+html.has-sticky-bar shopify-chat { --shopify-chat-activator-offset: 84px; }
+body.scroll-locked shopify-chat:not([open]) { display: none; }
 main { flex: 1 0 auto; outline: none; }
 img, picture, video, svg { display: block; max-width: 100%; }
 img { height: auto; }

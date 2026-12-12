@@ -65,7 +65,8 @@
               {%- for product in collection.products limit: s.products_to_show -%}
                 <li class="product-rail__item">{%- render 'product-card', product: product, image_ratio: s.image_ratio, sizes: card_sizes -%}</li>
               {%- endfor -%}
-            {%- else -%}
+            {%- elsif request.design_mode -%}
+              {%- comment -%} Onboarding placeholders only in the theme editor; shoppers never see fake products. {%- endcomment -%}
               {%- for i in (1..s.products_to_show) -%}
                 <li class="product-rail__item">{%- render 'product-card', product: blank, image_ratio: s.image_ratio -%}</li>
               {%- endfor -%}

@@ -112,14 +112,6 @@
             "label": ""
           }
         },
-        "category-3": {
-          "type": "category",
-          "settings": {
-            "collection": "bed-covers",
-            "image": "shopify://shop_images/sakooon-quilted-bed-sheet-set-sage-green.png",
-            "label": ""
-          }
-        },
         "category-4": {
           "type": "category",
           "settings": {
@@ -140,7 +132,6 @@
       "block_order": [
         "category-1",
         "category-2",
-        "category-3",
         "category-4",
         "category-5"
       ],
@@ -149,7 +140,7 @@
         "heading_size": "h3",
         "heading_tag": "h2",
         "link_label": "",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "image_ratio": "portrait",
         "label_style": "chip",
         "mobile_layout": "scroll",
