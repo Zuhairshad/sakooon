@@ -47,10 +47,8 @@
           "type": "column",
           "settings": {
             "icon": "map-pin",
-            "heading": "Office",
-            "text": "<p>Office # 1, Ishaq Plaza<br>Pakiza Market, I-8/4<br>Islamabad</p>",
-            "link_label": "Open in Google Maps",
-            "link_url": "https://www.google.com/maps/search/?api=1&query=Ishaq+Plaza+Pakiza+Market+I-8%2F4+Islamabad"
+            "heading": "Offices",
+            "text": "<p><strong>Lahore</strong><br>First Floor, Plaza No. 38<br>Z Block, DHA Phase 3<br><a href=\"https://www.google.com/maps/search/?api=1&query=Plaza+38+Z+Block+DHA+Phase+3+Lahore\" target=\"_blank\">Open in Google Maps</a></p><p><strong>Islamabad</strong><br>Office # 1, Ishaq Plaza<br>Pakiza Market, I-8/4<br><a href=\"https://www.google.com/maps/search/?api=1&query=Ishaq+Plaza+Pakiza+Market+I-8%2F4+Islamabad\" target=\"_blank\">Open in Google Maps</a></p>"
           }
         }
       },

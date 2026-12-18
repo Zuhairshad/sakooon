@@ -103,7 +103,7 @@
                   assign c = block.settings
                   assign whatsapp = settings.social_whatsapp_link
                   assign has_contact = false
-                  if c.email != blank or c.phone != blank or whatsapp != blank or c.address != blank or c.hours != blank
+                  if c.email != blank or c.phone != blank or whatsapp != blank or c.address != blank or c.address_2 != blank or c.hours != blank
                     assign has_contact = true
                   endif
                 -%}
@@ -117,10 +117,13 @@
                       <li><a class="footer__link footer__contact-link" href="tel:{{ tel }}">{% render 'icon', icon: 'phone', size: 16 %}<span>{{ c.phone | escape }}</span></a></li>
                     {%- endif -%}
                     {%- if whatsapp != blank -%}<li><a class="footer__link footer__contact-link" href="{{ whatsapp }}" target="_blank" rel="noopener">{% render 'icon', icon: 'whatsapp', size: 16 %}<span>{{ 'storefront.footer.whatsapp' | t }}</span></a></li>{%- endif -%}
-                    {%- if c.address != blank -%}
-                      {%- assign address_line = c.address | strip | newline_to_br | strip_newlines | replace: '<br />', ', ' -%}
-                      <li><a class="footer__link footer__contact-link footer__contact-link--address" href="https://www.google.com/maps/search/?api=1&query={{ address_line | url_encode }}" target="_blank" rel="noopener">{% render 'icon', icon: 'map-pin', size: 16 %}<span>{{ c.address | strip | escape | newline_to_br }}</span></a></li>
-                    {%- endif -%}
+                    {%- assign addresses = c.address | append: '|||' | append: c.address_2 | split: '|||' -%}
+                    {%- for address in addresses -%}
+                      {%- if address != blank -%}
+                        {%- assign address_line = address | strip | newline_to_br | strip_newlines | replace: '<br />', ', ' -%}
+                        <li><a class="footer__link footer__contact-link footer__contact-link--address" href="https://www.google.com/maps/search/?api=1&query={{ address_line | url_encode }}" target="_blank" rel="noopener">{% render 'icon', icon: 'map-pin', size: 16 %}<span>{{ address | strip | escape | newline_to_br }}</span></a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
                   </ul>
                   {%- if c.hours != blank -%}<p class="footer__text footer__text--muted">{{ c.hours | escape }}</p>{%- endif -%}
                 {%- endif -%}
@@ -253,6 +256,7 @@
         { "type": "text", "id": "email", "label": "Email" },
         { "type": "text", "id": "phone", "label": "Phone" },
         { "type": "textarea", "id": "address", "label": "Address", "info": "Shows with a map pin and opens Google Maps. One line per address line." },
+        { "type": "textarea", "id": "address_2", "label": "Second address", "info": "For a second office. Same format as above." },
         { "type": "text", "id": "hours", "label": "Hours", "info": "For example: Monday to Saturday, 10am to 6pm" },
         { "type": "select", "id": "width", "label": "Width", "default": "narrow", "options": [ { "value": "wide", "label": "Wide" }, { "value": "narrow", "label": "Narrow" } ] }
       ]
