@@ -42,15 +42,26 @@
             "link_label": "Read the size guide",
             "link_url": "/pages/size-guide"
           }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "icon": "map-pin",
+            "heading": "Office",
+            "text": "<p>Office # 1, Ishaq Plaza<br>Pakiza Market, I-8/4<br>Islamabad</p>",
+            "link_label": "Open in Google Maps",
+            "link_url": "https://www.google.com/maps/search/?api=1&query=Ishaq+Plaza+Pakiza+Market+I-8%2F4+Islamabad"
+          }
         }
       },
       "block_order": [
         "c1",
         "c3",
+        "c4",
         "c2"
       ],
       "settings": {
-        "columns": 3,
+        "columns": 4,
         "dividers": true,
         "padding_top": 0,
         "padding_bottom": 64

@@ -216,6 +216,11 @@ a.footer__link:hover, .footer__link[aria-current="page"] { color: var(--color-fo
 .footer__homes-logo { display: block; width: 200px; max-width: 100%; height: auto; }
 .footer__brand + .footer__text { margin-top: var(--space-4); }
 .footer__contact-link { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* Multi-line address: pin beside the first line, not centred on the block (beats the touch-row centring below 1024px). */
+.footer__links .footer__contact-link--address { align-items: flex-start; padding-block: 0.6em; }
+.footer__contact-link--address svg { flex: none; margin-top: 0.2em; }
+/* Phones: the contact column spans the full width so the email address never runs into the next column. */
+@media (max-width: 767.98px) { .footer__block--contact { grid-column: 1 / -1; } }
 .footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 .footer__copyright { font-size: var(--text-xs); color: var(--color-foreground-muted); }
