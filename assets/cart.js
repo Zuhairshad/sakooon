@@ -67,7 +67,8 @@
       const items = input instanceof HTMLFormElement ? itemsFromForm(input) : input;
       const ids = cartSectionIds();
       const added = await postJSON(`${routes().cartAdd || '/cart/add'}.js`, { items, sections: ids, sections_url: window.location.pathname });
-      const cart = await getCart();
+      // The item is in the cart once the add succeeds; a failed follow-up fetch must not show an error (shoppers would add it twice).
+      const cart = await getCart().catch(() => null);
       // Cart type "page" (no drawer on the page): go to the cart, as the no-JS form would.
       if (open && !drawer() && !document.querySelector('cart-items[data-cart-section]')) { window.location.href = routes().cart || '/cart'; return cart; }
       theme.pubsub.publish('cart:updated', { cart, source, open, sections: added.sections || null });
@@ -162,12 +163,18 @@
           this._lineError(key, msg);
         }
       } catch (e) {
+        theme.pubsub.publish('cart:error', { message: e.message });
+        // Restore the server's quantity first: the refresh re-renders the lines, so an error written before it would vanish.
+        // Over-stock changes get the theme's "only N" wording instead of Shopify's "were added" (wrong for a quantity change).
+        let message = e.message;
+        try {
+          const cart = await theme.cart.refresh();
+          const item = cart.items.find((i) => i.key === key);
+          if (quantity > 0 && item && item.quantity < quantity && strings().quantityError) message = strings().quantityError.replace('[quantity]', item.quantity);
+        } catch (_) { /* keep Shopify's message */ }
         const current = this._lineEl(key);
         current && current.classList.remove('is-loading');
-        this._lineError(key, e.message) || this._error(e.message);
-        theme.pubsub.publish('cart:error', { message: e.message });
-        // Restore the server's quantity in the input after a failed change.
-        theme.cart.refresh().catch(() => {});
+        this._lineError(key, message) || this._error(message);
       } finally {
         this._busy = false;
         this.removeAttribute('aria-busy');
