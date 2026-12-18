@@ -5,7 +5,7 @@
       "settings": {
         "show_breadcrumbs": false,
         "heading": "",
-        "text": "<p>How to look after a duvet filling and its duvet cover. A duvet lasts longest when the cover does most of the work: wash the cover often and the filling rarely.</p>",
+        "text": "<p>How to look after a comforter and its duvet cover. A comforter lasts longest when the cover does most of the work: wash the cover often and the filling rarely.</p>",
         "padding_top": 20,
         "padding_bottom": 48,
         "heading_size": "h1",
@@ -32,7 +32,7 @@
           "settings": {
             "icon": "moon",
             "heading": "Everyday care",
-            "text": "<ul><li>Always use a duvet cover. It keeps the filling clean and is much easier to wash.</li><li>Shake the duvet each morning to spread the filling evenly and keep its loft.</li><li>Air it now and then in fresh air, out of strong direct sun.</li></ul>"
+            "text": "<ul><li>Always use a duvet cover. It keeps the filling clean and is much easier to wash.</li><li>Shake the comforter each morning to spread the filling evenly and keep its loft.</li><li>Air it now and then in fresh air, out of strong direct sun.</li></ul>"
           }
         },
         "t1": {
@@ -48,7 +48,7 @@
           "settings": {
             "icon": "wash",
             "heading": "Cleaning the filling",
-            "text": "<ul><li>Spot-clean small marks on the shell with a damp cloth and a little mild detergent.</li><li>Only machine wash a filling if its care label allows it. A large duvet needs a large-capacity machine or a laundry service.</li><li>Rinse well. Detergent left in the fill can make it clump.</li></ul>"
+            "text": "<ul><li>Spot-clean small marks on the shell with a damp cloth and a little mild detergent.</li><li>Only machine wash a comforter if its care label allows it. A large comforter needs a large-capacity machine or a laundry service.</li><li>Rinse well. Detergent left in the fill can make it clump.</li></ul>"
           }
         },
         "t3": {
@@ -56,7 +56,7 @@
           "settings": {
             "icon": "tumble",
             "heading": "Drying",
-            "text": "<ul><li>Dry the filling completely before using or storing it. Damp filling can clump and smell musty.</li><li>If the label allows a dryer, use a low heat and stop now and then to shake the duvet out.</li><li>Otherwise dry it flat or over a wide rail, turning it often.</li></ul>"
+            "text": "<ul><li>Dry the filling completely before using or storing it. Damp filling can clump and smell musty.</li><li>If the label allows a dryer, use a low heat and stop now and then to shake the comforter out.</li><li>Otherwise dry it flat or over a wide rail, turning it often.</li></ul>"
           }
         },
         "t4": {
@@ -64,7 +64,7 @@
           "settings": {
             "icon": "moon",
             "heading": "Storing in warm months",
-            "text": "<ul><li>Store the duvet clean and fully dry when the weather warms up.</li><li>Use a breathable cotton bag rather than plastic, in a cool, dry place.</li><li>Avoid keeping it tightly compressed for long periods. Shake it out well when you bring it back.</li></ul>"
+            "text": "<ul><li>Store the comforter clean and fully dry when the weather warms up.</li><li>Use a breathable cotton bag rather than plastic, in a cool, dry place.</li><li>Avoid keeping it tightly compressed for long periods. Shake it out well when you bring it back.</li></ul>"
           }
         }
       },
@@ -92,14 +92,14 @@
         "q0": {
           "type": "question",
           "settings": {
-            "question": "How do I know a duvet filling needs replacing?",
+            "question": "How do I know a comforter needs replacing?",
             "answer": "<p>If it stays flat after a good shake, has lumps that will not spread out, or feels thin in places, it may be time for a new one.</p>"
           }
         },
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Can I wash a duvet filling at home?",
+            "question": "Can I wash a comforter at home?",
             "answer": "<p>Only if the care label allows it and it fits loosely in your machine. If in doubt, use a laundry service.</p>"
           }
         },
@@ -107,14 +107,14 @@
           "type": "question",
           "settings": {
             "question": "How often should I wash a duvet cover?",
-            "answer": "<p>As often as your sheets, around once a week. The cover protects the filling, so keeping it clean keeps the duvet fresh.</p>"
+            "answer": "<p>As often as your sheets, around once a week. The cover protects the filling, so keeping it clean keeps the comforter fresh.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Can I air my duvet in the sun?",
-            "answer": "<p>Airing a duvet in fresh air helps it stay fresh, but keep it out of strong direct sun for long periods and bring it in once it has aired.</p>"
+            "question": "Can I air my comforter in the sun?",
+            "answer": "<p>Airing a comforter in fresh air helps it stay fresh, but keep it out of strong direct sun for long periods and bring it in once it has aired.</p>"
           }
         }
       },

@@ -64,7 +64,7 @@
         "eyebrow": "Our fabrics",
         "heading": "Fabrics, kept plain",
         "heading_size": "h1",
-        "text": "<p>We choose fabrics that are soft against the skin and easy to live with. Our bed sheet sets come in cotton satin, smooth with a gentle sheen, and in soft microfibre, as flat sheets or fitted sheets. For colder months there is a duvet filling, and pillows to go with it.</p><p>We keep our designs simple on purpose: clear colours, classic checks and stripes, and a few quiet prints. Things that are easy to match and easy to come back to.</p>",
+        "text": "<p>We choose fabrics that are soft against the skin and easy to live with. Our bed sheet sets come in cotton satin, smooth with a gentle sheen, and in soft microfibre, as flat sheets or fitted sheets. For colder months there is a winter comforter, and pillows to go with it.</p><p>We keep our designs simple on purpose: clear colours, classic checks and stripes, and a few quiet prints. Things that are easy to match and easy to come back to.</p>",
         "button_label": "Read about our fabrics",
         "button_link": "/pages/fabric-guide",
         "button_style": "tertiary",
@@ -115,7 +115,7 @@
         "category-4": {
           "type": "category",
           "settings": {
-            "collection": "duvets",
+            "collection": "comforters",
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
             "label": ""
           }

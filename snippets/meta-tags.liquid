@@ -13,16 +13,16 @@
     case request.page_type
       when 'page'
         if page.handle == 'size-guide' or page.template_suffix == 'size-guide'
-          assign meta_description = 'How to measure your bed and choose the right bed sheet, duvet cover, duvet and pillow sizes at ' | append: shop.name | append: '. Cash on Delivery across Pakistan.'
+          assign meta_description = 'How to measure your bed and choose the right bed sheet, duvet cover, comforter and pillow sizes at ' | append: shop.name | append: '. Cash on Delivery across Pakistan.'
         endif
       when 'collection'
         if collection.handle == 'all'
-          assign meta_description = 'Shop the full ' | append: shop.name | append: ' range: bed sheets, duvet covers, duvets, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
+          assign meta_description = 'Shop the full ' | append: shop.name | append: ' range: bed sheets, duvet covers, comforters, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
         else
           assign meta_description = 'Shop ' | append: collection.title | append: ' from ' | append: shop.name | append: '. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
         endif
       when 'list-collections'
-        assign meta_description = 'Browse every ' | append: shop.name | append: ' collection: bed sheets, duvet covers, duvets, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
+        assign meta_description = 'Browse every ' | append: shop.name | append: ' collection: bed sheets, duvet covers, comforters, pillows, mattress protectors, toppers and towels. Cash on Delivery across Pakistan.'
       when 'policy'
         if request.path contains 'refund-policy'
           assign meta_description = shop.name | append: ' refund policy: return unused, unwashed items with tags in their original packaging within 7 days of delivery, and how to start a return.'
@@ -48,7 +48,7 @@
     assign meta_description = shop.description | strip
   endif
   if meta_description == blank
-    assign meta_description = shop.name | append: ' bedding: bed sheets, duvet covers, duvets, pillows, mattress protectors and towels. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
+    assign meta_description = shop.name | append: ' bedding: bed sheets, duvet covers, comforters, pillows, mattress protectors and towels. Flat Rs. 250 delivery and Cash on Delivery across Pakistan.'
   endif
   assign og_description = meta_description
   if request.page_type == 'product'

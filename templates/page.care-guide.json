@@ -5,7 +5,7 @@
       "settings": {
         "show_breadcrumbs": false,
         "heading": "",
-        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton satin and microfibre bed sheets, cotton satin duvet covers, duvet fillings and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p>",
+        "text": "<p>How to wash, dry, iron and store your bedding so it stays soft and its colour stays fresh. Our care guides cover cotton satin and microfibre bed sheets, cotton satin duvet covers, comforters and pillows, with tips for strong summer sun, hard water and humid monsoon months.</p>",
         "padding_top": 20,
         "padding_bottom": 48,
         "heading_size": "h1",
@@ -33,8 +33,8 @@
           "settings": {
             "icon": "none",
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
-            "heading": "Duvets and duvet covers",
-            "text": "<p>Caring for a duvet filling and its cover: why the cover does most of the work, how to keep the filling lofty, when a filling can be washed, and how to dry and store it through the warm months.</p>",
+            "heading": "Comforters and duvet covers",
+            "text": "<p>Caring for a comforter and its cover: why the cover does most of the work, how to keep the filling lofty, when a filling can be washed, and how to dry and store it through the warm months.</p>",
             "link_label": "Read the guide",
             "link_url": "/pages/care-comforters"
           }

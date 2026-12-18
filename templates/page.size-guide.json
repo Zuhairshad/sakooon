@@ -45,7 +45,7 @@
           "settings": {
             "title": "Duvet cover sets",
             "handle": "duvet-cover-set",
-            "intro": "<p>Two-Tone Reversible Duvet Cover Set, King size. The duvet filling is not included. Sizes as listed in the product description.</p>",
+            "intro": "<p>Two-Tone Reversible Duvet Cover Set, King size. The comforter is not included. Sizes as listed in the product description.</p>",
             "table": "Piece | Size (inches)\n1 reversible duvet cover | 90 × 100\n1 bed sheet | 94 × 96\n4 pillow covers | 19 × 29",
             "convert": false,
             "zebra": true,
@@ -56,13 +56,13 @@
         "duvet": {
           "type": "category",
           "settings": {
-            "title": "Duvet fillings",
-            "handle": "duvet",
-            "intro": "<p>Duvet Comfort Filling, the insert that goes inside a duvet cover. Inches as listed in the product description, with centimetres rounded to the nearest whole number.</p>",
+            "title": "Comforters",
+            "handle": "comforter",
+            "intro": "<p>Comfort Comforter, the filled layer that goes inside a duvet cover. Inches as listed in the product description, with centimetres rounded to the nearest whole number.</p>",
             "table": "Size | Inches | Centimetres\nSingle | 60 × 90 | 152 × 229\nQueen | 90 × 95 | 229 × 241\nKing | 104 × 94 | 264 × 239",
             "convert": false,
             "zebra": true,
-            "note": "<p>For a full, fluffy look, choose a filling close to the size of your duvet cover.</p>",
+            "note": "<p>For a full, fluffy look, choose a comforter close to the size of your duvet cover.</p>",
             "diagram": "duvet"
           }
         },

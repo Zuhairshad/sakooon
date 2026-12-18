@@ -89,7 +89,7 @@
         "category-4": {
           "type": "category",
           "settings": {
-            "collection": "duvets",
+            "collection": "comforters",
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
             "label": ""
           }
@@ -159,10 +159,10 @@
           "type": "tile",
           "settings": {
             "image": "shopify://shop_images/sakooon-duvet-comfort-filling-220-gsm.webp",
-            "heading": "The winter duvet",
+            "heading": "The winter comforter",
             "text": "",
-            "button_label": "Shop duvets",
-            "link": "/collections/duvets",
+            "button_label": "Shop comforters",
+            "link": "/collections/comforters",
             "region_height": 100
           }
         }
@@ -220,7 +220,7 @@
             "region_height": 100,
             "show_context": true,
             "products": [
-              "duvet-comfort-filling-220-gsm"
+              "comfort-comforter-220-gsm"
             ]
           }
         },
