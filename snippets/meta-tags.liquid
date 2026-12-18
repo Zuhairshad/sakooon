@@ -99,7 +99,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 {%- endif -%}
-{%- if request.page_type == 'product' and settings.catalogue_mode == false -%}
+{%- if request.page_type == 'product' and settings.catalogue_mode == false and settings.hide_prices != true -%}
   {%- comment -%} A plain number (6999.0): money_without_currency adds thousands separators ("6,999.00"). {%- endcomment -%}
   <meta property="og:price:amount" content="{{ product.price | divided_by: 100.0 }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">

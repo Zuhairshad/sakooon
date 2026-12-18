@@ -67,7 +67,7 @@
         assign compare = product.compare_at_price
         assign current = product.price
       endif
-      if compare > 0 and settings.catalogue_mode == false
+      if compare > 0 and settings.catalogue_mode == false and settings.hide_prices != true
         assign percent = compare | minus: current | times: 100 | divided_by: compare | floor
         if percent > 0
           assign badge = 'products.product.badge_percent_off' | t: percent: percent

@@ -488,6 +488,18 @@
     ]
   },
   {
+    "name": "Prices",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "hide_prices",
+        "label": "Hide prices only (keep Add to cart)",
+        "info": "Hides prices and sale badges on product pages, product cards, search and the price filter. Add to cart stays. The cart and checkout still show prices.",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "Catalogue mode",
     "settings": [
       {

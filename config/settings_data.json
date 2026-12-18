@@ -152,7 +152,8 @@
           "button_border": "#f5f2ec"
         }
       }
-    }
+    },
+    "hide_prices": false
   },
   "presets": {}
 }

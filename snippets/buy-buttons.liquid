@@ -32,7 +32,7 @@
       <label class="visually-hidden" for="{{ form_id }}-noscript">{{ 'products.product.choose_options' | t }}</label>
       <select name="id" id="{{ form_id }}-noscript" class="buy-buttons__noscript">
         {%- for v in product.variants -%}
-          <option value="{{ v.id }}"{% if v.id == current.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} &ndash; {{ 'products.product.sold_out' | t }}{% endunless %} &ndash; {{ v.price | money_without_trailing_zeros }}</option>
+          <option value="{{ v.id }}"{% if v.id == current.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} &ndash; {{ 'products.product.sold_out' | t }}{% endunless %}{% unless settings.hide_prices %} &ndash; {{ v.price | money_without_trailing_zeros }}{% endunless %}</option>
         {%- endfor -%}
       </select>
     </noscript>
@@ -61,7 +61,7 @@
           {%- if current.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
         </span>
         {%- comment -%} The price stays visible when sold out: the button is disabled, never hides what the item costs. {%- endcomment -%}
-        {%- if block.settings.price_in_button -%}
+        {%- if block.settings.price_in_button and settings.hide_prices != true -%}
           <span class="buy-buttons__price">
             {%- if current.compare_at_price > current.price -%}<span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>{%- endif -%}
             {{- current.price | money_without_trailing_zeros -}}
