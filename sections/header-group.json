@@ -15,8 +15,8 @@
         "announcement-2": {
           "type": "announcement",
           "settings": {
-            "text": "Two-tone reversible duvet cover sets in five colourways",
-            "link": "/products/two-tone-duvet-cover-set-king"
+            "text": "Signature cotton satin duvet sets in five colourways",
+            "link": "/products/signature-duvet-set-king"
           }
         },
         "announcement-3": {
@@ -48,8 +48,8 @@
           "settings": {
             "menu_item": "Bedding",
             "image": "shopify://shop_images/sakooon-duvet-comfort-pillow-pack-of-2.jpg",
-            "heading": "Duvet Comfort Pillow",
-            "link": "/products/duvet-comfort-pillow-pack-of-2"
+            "heading": "Serene Rest Pillow",
+            "link": "/products/serene-rest-cluster-fibre-pillow"
           }
         },
         "promo-bedding-2": {
@@ -57,8 +57,8 @@
           "settings": {
             "menu_item": "Bedding",
             "image": "shopify://shop_images/sakooon-two-tone-duvet-cover-set-grey-white.png",
-            "heading": "Two-Tone Duvet Cover Set",
-            "link": "/products/two-tone-duvet-cover-set-king"
+            "heading": "Signature Duvet Set",
+            "link": "/products/signature-duvet-set-king"
           }
         },
         "promo-bedding-3": {
